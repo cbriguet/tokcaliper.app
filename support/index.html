@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support — Tokcaliper</title>
+<meta name="description" content="Help with Tokcaliper: what its estimates assume, why a figure may differ from what you measure, how to report a missing model or a wrong price, and how to reach the developer.">
+<link rel="canonical" href="https://tokcaliper.app/support/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tokcaliper.app/support/">
+<meta property="og:site_name" content="Tokcaliper">
+<meta property="og:title" content="Tokcaliper support">
+<meta property="og:image" content="https://tokcaliper.app/images/brand/logo-1024.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#334F71">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
+    <ul>
+      <li><a href="/support/" aria-current="page">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="page" tabindex="-1">
+  <div class="wrap text">
+    <p class="count">Support</p>
+    <h1>Help with Tokcaliper</h1>
+    <p class="lede">Tokcaliper is made by one person. Questions, bugs and numbers that look wrong all go to the same place, and get read.</p>
+
+    <div class="short">
+      <!-- GUESS: X only, as on logcaliper.app. An email address may be
+           wanted here for App Review and for people not on X. -->
+      <p style="margin:0 0 .5rem"><b>Contact:</b> <a href="https://x.com/cbriguet" rel="me">@cbriguet on X</a>, by mention or direct message.</p>
+      <p style="margin:0">Say which model, quantization and machine are on the wheel, and, for a speed, what you measured, with which runner and version.</p>
+    </div>
+
+    <h2>Common questions</h2>
+
+    <details>
+      <summary>What does it need to run?</summary>
+      <p>An iPhone or iPad with iOS 18 or later. It needs no account and no network connection: the whole catalogue is inside the app.</p>
+    </details>
+
+    <details>
+      <summary>The speed I measure is not the speed it shows</summary>
+      <p>Generation speed is estimated as 80% of the machine's memory bandwidth divided by the bytes read for each token: the active weights plus the KV cache. Prompt processing is estimated from the chip's compute. Runners differ, and so do their versions, settings and the length of your prompt, so expect to be within a band rather than on the number.</p>
+      <p>Two known gaps. Mixture-of-experts models, such as Qwen3 30B-A3B and gpt-oss, read optimistic, because a fixed cost per token is not charged yet. Prompt processing on non-Apple machines is the least certain figure. Measurements are the fix: if you send yours, they will be used.</p>
+    </details>
+
+    <details>
+      <summary>My Mac has more memory than the model needs, yet it says "over"</summary>
+      <p>macOS lets the GPU use about three quarters of unified memory, so the budget on a 64 GB Mac is 48 GB. The Breakdown screen shows the split and names the setting, <code>iogpu.wired_limit_mb</code>, that raises the limit. On a discrete card the budget is its memory less about 0.8 GB for the driver.</p>
+    </details>
+
+    <details>
+      <summary>What do fits, tight and over mean?</summary>
+      <p>A model fits when it needs up to 85% of the budget, is tight up to 100%, and is over beyond that. Over budget, a Mac swaps and no speed is shown; a discrete card offloads the layers that do not fit to system memory, and the app shows how much slower that makes it.</p>
+    </details>
+
+    <details>
+      <summary>A model or a machine I use is missing</summary>
+      <p>The wheel carries the common models; the rest are behind the + button at the right of the header. Search there, and tap a star to pin a model to the wheel. If it is not in the catalogue at all, tell me which, with a link to its model card, and it can go in a later version.</p>
+    </details>
+
+    <details>
+      <summary>A price is wrong, or missing</summary>
+      <p>Prices were gathered on 13 December 2026 and go stale quickly. Where no current price could be found the app shows none, rather than an old one. A link to a current listing is the most useful thing to send.</p>
+    </details>
+
+    <details>
+      <summary>Why "usable" and not just tokens a second?</summary>
+      <p>Because 12 tokens a second is fine for chat and painful for a coding assistant. Each workload has a floor, a good speed and a wait for the first token it can tolerate; the thresholds are on the <a href="/#workloads">home page</a>. They are a judgement, and open to argument.</p>
+    </details>
+
+    <details>
+      <summary>Where are my pinned models kept?</summary>
+      <p>On the device, in the app's own settings, with the last selection on the wheel. They are not synced, and deleting the app removes them. See <a href="/privacy/">Privacy</a>.</p>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Christophe Briguet</span>
+    <ul>
+      <li><a href="/">tokcaliper.app</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

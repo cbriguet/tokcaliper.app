@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Once the app has an App Store id, add Safari's own banner here:
+     <meta name="apple-itunes-app" content="app-id=…"> -->
+
+<title>Tokcaliper — will this LLM run on that machine, and fast enough?</title>
+<meta name="description" content="Pick an open-weights model, a quantization and a machine. Tokcaliper tells you whether it fits, how fast it runs, whether that speed is usable for chat, coding or agents, and what would run it better. For iPhone and iPad.">
+<link rel="canonical" href="https://tokcaliper.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tokcaliper.app/">
+<meta property="og:site_name" content="Tokcaliper">
+<meta property="og:title" content="Will this LLM run on that machine, and fast enough?">
+<meta property="og:description" content="Fit, speed, whether it is usable for what you want to do, and what to buy. A sizing calculator for running open-weights models locally, for iPhone and iPad.">
+<meta property="og:image" content="https://tokcaliper.app/images/brand/logo-1024.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@cbriguet">
+
+<meta name="theme-color" content="#334F71">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tokcaliper.app/#website",
+      "name": "Tokcaliper",
+      "url": "https://tokcaliper.app/",
+      "publisher": { "@id": "https://tokcaliper.app/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tokcaliper.app/#author",
+      "name": "Christophe Briguet",
+      "url": "https://tokcaliper.app/",
+      "sameAs": ["https://x.com/cbriguet", "https://www.linkedin.com/in/cbriguet/", "https://logcaliper.app/"]
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://tokcaliper.app/#app",
+      "name": "Tokcaliper",
+      "operatingSystem": "iOS 18.0 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://tokcaliper.app/",
+      "description": "A sizing calculator for running open-weights large language models locally: memory needed, decode and prefill speed, whether that speed suits chat, coding, long-form writing, agent loops or reasoning, and which hardware would run it better.",
+      "image": "https://tokcaliper.app/images/brand/logo-512.png",
+      "screenshot": "https://tokcaliper.app/images/app/fit.png",
+      "softwareVersion": "1.0",
+      "author": { "@id": "https://tokcaliper.app/#author" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
+    <ul>
+      <li class="anchor"><a href="#tabs">The app</a></li>
+      <li class="anchor"><a href="#trust">Accuracy</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Will this model run on that machine, and fast enough?</h1>
+      <p class="lede">Pick an open-weights model, a quantization and a machine on one wheel. Tokcaliper answers four questions, one per tab, and shows the arithmetic behind each.</p>
+      <ol class="asks">
+        <li><span class="n">1</span><span>Does it fit? <span class="q">Weights, KV cache and runtime against what the GPU may use.</span></span></li>
+        <li><span class="n">2</span><span>How fast? <span class="q">Tokens a second, and the wait for the first one.</span></span></li>
+        <li><span class="n">3</span><span>Is that usable? <span class="q">For chat, coding, long-form, an agent loop or reasoning.</span></span></li>
+        <li><span class="n">4</span><span>What would run it better? <span class="q">Every machine, ranked, with a price where one is known.</span></span></li>
+      </ol>
+      <!-- GUESS: no App Store id yet. Replace this with the badge, as on
+           logcaliper.app, once the listing exists. -->
+      <span class="soon">Coming to the App Store</span>
+      <!-- GUESS: "Free" is assumed, not decided. -->
+      <p class="meta">For iPhone and iPad, iOS 18 or later. Free, no account, and nothing collected. From the maker of <a href="https://logcaliper.app/">Logcaliper</a>, on the App Store since 2010.</p>
+    </div>
+    <figure class="stage">
+      <picture>
+        <source srcset="/images/app/fit.webp" type="image/webp">
+        <img src="/images/app/fit.png" width="414" height="900" alt="Tokcaliper's Fit tab on iPhone: gpt-oss 20B on an M1 Max with 64 GB needs 14.8 GiB with 32,768 tokens of context, leaving 33.2 GiB spare of the 48.0 the GPU may use. Below, the three-column wheel of model, quantization and machine." fetchpriority="high">
+      </picture>
+      <figcaption>The Fit tab. The wheel at the bottom is the whole input.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="tabs">
+  <div class="wrap">
+    <p class="label">The app</p>
+    <h2>One question a tab, one screenful each</h2>
+    <p class="lede">Nothing on the main screen scrolls. Each tab gives its answer, and a link beside it pushes the working: Breakdown, Per token, Agent run, All hardware.</p>
+    <div class="cards">
+      <article class="card">
+        <h3><span class="n">01</span> Fit</h3>
+        <p>Memory for the weights, the KV cache at your context length and precision, and the runner's overhead, against the share of memory the GPU may actually use. Fits, tight or over, with what spills.</p>
+      </article>
+      <article class="card">
+        <h3><span class="n">02</span> Speed</h3>
+        <p>Generation speed from memory bandwidth, prompt processing from compute, and the time to the first token for a real prompt. Over budget, it says whether the machine swaps or a card offloads to system RAM, and what that costs.</p>
+      </article>
+      <article class="card">
+        <h3><span class="n">03</span> Usable</h3>
+        <p>Raw tokens a second are a number, not an answer. Five workloads, each with its own floor, and a verdict that names what holds it back: generation, prompt processing, context or memory.</p>
+      </article>
+      <article class="card">
+        <h3><span class="n">04</span> Shop</h3>
+        <p>Every machine in the catalogue ranked for the model you picked, with a street price and dollars per token a second where a current price is known. Where none is, it says so rather than guess.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="details" class="alt">
+  <div class="wrap">
+    <p class="label">Why another calculator</p>
+    <h2>Three things most calculators miss</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Sliding-window attention</h3>
+        <span class="fig">2.9 GiB, not 15.5</span>
+        <p>Gemma 3 27B keeps a full-length cache on only 10 of its 62 layers; the rest stop at their window. At 32k of context, that is the KV cache. A formula that charges every layer for the whole context overstates it fivefold.</p>
+      </article>
+      <article class="card">
+        <h3>The first token, when a card offloads</h3>
+        <span class="fig">about 5 minutes</span>
+        <p>A 70B model on one RTX 4090 generates at a tolerable 2.5 tokens a second, but the layers that do not fit are processed on the CPU, so a 2,000-token prompt waits minutes for its first token. Tokcaliper shows both numbers.</p>
+      </article>
+      <article class="card">
+        <h3>The wired limit on a Mac</h3>
+        <span class="fig">75% of memory</span>
+        <p>macOS lets the GPU wire about three quarters of unified memory, so a 64 GB Mac has 48 GB for a model, not 64. The Breakdown screen says so, and names the setting that raises it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="workloads">
+  <div class="wrap">
+    <p class="label">Usable</p>
+    <h2>What "fast enough" means here</h2>
+    <p class="lede">These thresholds are a judgement, not arithmetic. They are in the app's catalogue so they can be argued with; if you think one is wrong, <a href="#contact">say so</a>.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Workload thresholds">
+      <table>
+        <caption>Generation in tokens a second; first-token wait in seconds. Reading speed, about 5.5 tokens a second, floors anything a person watches.</caption>
+        <thead><tr><th scope="col">Workload</th><th scope="col" class="r">Floor</th><th scope="col" class="r">Good</th><th scope="col" class="r">First token within</th><th scope="col" class="r">Context</th><th scope="col" class="r">Typical prompt</th></tr></thead>
+        <tbody>
+          <tr><td>Chat</td><td class="num">5</td><td class="num">15</td><td class="num">3 s</td><td class="num">8k</td><td class="num">800</td></tr>
+          <tr><td>Coding assist</td><td class="num">20</td><td class="num">50</td><td class="num">1 s</td><td class="num">32k</td><td class="num">4,000</td></tr>
+          <tr><td>Long-form</td><td class="num">8</td><td class="num">20</td><td class="num">10 s</td><td class="num">16k</td><td class="num">1,500</td></tr>
+          <tr><td>Agentic loop</td><td class="num">15</td><td class="num">40</td><td class="num">5 s</td><td class="num">64k</td><td class="num">1,200 new</td></tr>
+          <tr><td>Reasoning</td><td class="num">25</td><td class="num">60</td><td class="num">5 s</td><td class="num">32k</td><td class="num">1,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">For an agent loop, the Agent run screen grows the context turn by turn and shows the wall-clock time for twenty turns, with and without prefix caching. Nobody watches that work, so it is judged on the clock rather than reading speed.</p>
+  </div>
+</section>
+
+<section id="trust" class="alt">
+  <div class="wrap">
+    <p class="label">Accuracy</p>
+    <h2>How far to trust it</h2>
+    <p class="lede">Every figure is an estimate from published specifications, and the arithmetic is on screen so you can check it.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Memory: exact</h3>
+        <p>Weights are parameters times bits per weight. The KV cache is computed layer by layer from the model's own shape, not fitted: Llama 3.1 8B at 8k of context comes to 1.00 GiB, the figure llama.cpp prints.</p>
+      </article>
+      <article class="card">
+        <h3>Dense models: close</h3>
+        <p>Generation is bound by memory bandwidth, so speed is bandwidth over the bytes read per token. For dense models that is the limit every runner hits, and the published measurements seen so far agree with it.</p>
+      </article>
+      <article class="card">
+        <h3>Mixture-of-experts: optimistic</h3>
+        <p>When only a few billion parameters are active, a fixed cost per token starts to matter, and the formula does not charge it yet. Expect MoE speeds to read high until it is measured and corrected.</p>
+      </article>
+    </div>
+    <!-- PLACEHOLDER: replace with the measured Qwen3 30B-A3B and Qwen3 32B
+         figures on the M2 Max once the benchmark thread has them. -->
+    <p class="note">Measurements on an M2 Max are under way, starting with Qwen3 30B-A3B against the dense Qwen3 32B. This section will carry them next to the app's estimates.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">18</div><div class="k">models</div></div>
+      <div class="stat"><div class="v">10</div><div class="k">quantizations</div></div>
+      <div class="stat"><div class="v">20</div><div class="k">machines, in 43 memory sizes</div></div>
+      <div class="stat"><div class="v">5</div><div class="k">workloads</div></div>
+    </div>
+    <p class="note">Apple silicon from M1 Max to M5 Ultra, RTX 3090 to 5090 single and paired, A100, H100, DGX Spark and Ryzen AI Max+ 395. Prices were gathered on 13 December 2026; previous-generation Macs are refurbished or used prices, and a machine with no current price shows none.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Tell me what is missing</h2>
+    <p class="lede">A model you run that is not in the list, a machine you own, a speed that does not match what you measure, a threshold you disagree with. All of it is welcome; measured numbers most of all.</p>
+    <p><a class="handle" href="https://x.com/cbriguet" rel="me">@cbriguet<span> on X</span></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Christophe Briguet</span>
+    <ul>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+      <li><a href="https://x.com/cbriguet" rel="me">@cbriguet</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
