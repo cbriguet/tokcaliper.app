@@ -129,6 +129,8 @@ a.btn:hover { background: #1a2836; }
 }
 .shot figcaption { margin-top: .75rem; color: var(--hero-dim); font-size: .875rem; line-height: 1.5; text-align: center; }
 .either { margin: 1.25rem 0 0; color: var(--hero-dim); font-size: .9375rem; text-align: center; }
+.either a { color: var(--hero-text); text-underline-offset: 3px; }
+.either a:hover { color: #fff; }
 
 @media (max-width: 600px) {
   .door { padding: 1.25rem 1rem 1rem; }
@@ -210,3 +212,11 @@ footer {
 footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
 footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
 footer li { margin: 0; }
+
+/* One door: the text on the left and the phone on the right, from 900 px. */
+@media (min-width: 900px) {
+  .doors.one { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .doors.one .door { display: grid; grid-row: auto; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; column-gap: 2rem; padding: 2rem; }
+  .doors.one .door > :not(.shot) { grid-column: 1; }
+  .doors.one .door .shot { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; align-self: center; }
+}
