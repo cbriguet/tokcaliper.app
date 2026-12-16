@@ -72,6 +72,7 @@
       <li class="anchor"><a href="#trust">Accuracy</a></li>
       <li><a href="/support/">Support</a></li>
       <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
     </ul>
   </div>
 </nav>
@@ -79,29 +80,49 @@
 <main id="main" tabindex="-1">
 
 <header class="hero">
-  <div class="wrap grid">
-    <div>
-      <h1>Will this model run on that machine, and fast enough?</h1>
-      <p class="lede">Pick an open-weights model, a quantization and a machine on one wheel. Tokcaliper answers four questions, one per tab, and shows the arithmetic behind each.</p>
-      <ol class="asks">
-        <li><span class="n">1</span><span>Does it fit? <span class="q">Weights, KV cache and runtime against what the GPU may use.</span></span></li>
-        <li><span class="n">2</span><span>How fast? <span class="q">Tokens a second, and the wait for the first one.</span></span></li>
-        <li><span class="n">3</span><span>Is that usable? <span class="q">For chat, coding, long-form, an agent loop or reasoning.</span></span></li>
-        <li><span class="n">4</span><span>What would run it better? <span class="q">Every machine, ranked, with a price where one is known.</span></span></li>
-      </ol>
-      <!-- GUESS: no App Store id yet. Replace this with the badge, as on
-           logcaliper.app, once the listing exists. -->
-      <span class="soon">Coming to the App Store</span>
-      <!-- GUESS: "Free" is assumed, not decided. -->
-      <p class="meta">For iPhone and iPad, iOS 18 or later. Free, no account, and nothing collected. From the maker of <a href="https://logcaliper.app/">Logcaliper</a>, on the App Store since 2010.</p>
+  <div class="wrap">
+    <h1><span class="l">Pick a model and a machine,</span> <span class="l">then see if it runs well.</span></h1>
+    <p class="lede">Running an open-weights model locally turns on two numbers, the memory it needs and the speed it reaches. Most of the time both are guessed.</p>
+
+    <div class="doors">
+      <article class="door" aria-labelledby="door-app">
+        <h2 id="door-app"><span class="n">1</span> Size it, with Tokcaliper</h2>
+        <ul class="asks">
+          <li>Does it fit? <span>Weights, KV cache and runtime against what the GPU may use.</span></li>
+          <li>How fast? <span>Tokens a second, and the wait for the first one.</span></li>
+          <li>Is that usable? <span>For chat, coding, long-form, an agent loop or reasoning.</span></li>
+          <li>What would run it better? <span>Every machine ranked, with a price where one is known.</span></li>
+        </ul>
+        <!-- GUESS: no App Store id yet. Replace with Apple's badge, as on
+             logcaliper.app, once the listing exists. -->
+        <div class="cta"><span class="btn" aria-disabled="true">Coming to the App Store</span></div>
+        <!-- GUESS: "Free" is assumed, not decided. -->
+        <p class="meta">On iPhone and iPad, iOS 18 or later. Free, no account, nothing collected.</p>
+        <figure class="shot">
+          <div class="stage">
+            <picture>
+              <source srcset="/images/app/fit.webp" type="image/webp">
+              <img src="/images/app/fit.png" width="414" height="900" alt="Tokcaliper's Fit tab on iPhone: gpt-oss 20B on an M1 Max with 64 GB needs 14.8 GiB with 32,768 tokens of context, leaving 33.2 GiB spare of the 48.0 the GPU may use. Below, the three-column wheel of model, quantization and machine." fetchpriority="high">
+            </picture>
+          </div>
+          <figcaption>The Fit tab. The wheel at the bottom is the whole input.</figcaption>
+        </figure>
+      </article>
+
+      <article class="door" aria-labelledby="door-logcaliper">
+        <h2 id="door-logcaliper"><span class="n">2</span> Its sibling, Logcaliper</h2>
+        <p class="desc">From the same maker: the calculator for log volume and SIEM sizing, on the App Store since 2010, with a profiler that measures a log sample in your browser.</p>
+        <div class="cta"><a class="btn" href="https://logcaliper.app/">Visit logcaliper.app →</a></div>
+        <p class="meta">Free, no account. iOS 18 or later.</p>
+        <figure class="shot">
+          <div class="stage">
+            <img src="/images/app/logcaliper-convert.png" width="415" height="900" alt="Logcaliper on iPhone converting 5,000 messages per second into 216 gigabytes per day." loading="lazy">
+          </div>
+          <figcaption>Logcaliper: 5,000 messages a second at 500 B is 216 GB a day.</figcaption>
+        </figure>
+      </article>
     </div>
-    <figure class="stage">
-      <picture>
-        <source srcset="/images/app/fit.webp" type="image/webp">
-        <img src="/images/app/fit.png" width="414" height="900" alt="Tokcaliper's Fit tab on iPhone: gpt-oss 20B on an M1 Max with 64 GB needs 14.8 GiB with 32,768 tokens of context, leaving 33.2 GiB spare of the 48.0 the GPU may use. Below, the three-column wheel of model, quantization and machine." fetchpriority="high">
-      </picture>
-      <figcaption>The Fit tab. The wheel at the bottom is the whole input.</figcaption>
-    </figure>
+    <p class="either">Two calipers, two questions: Tokcaliper sizes the machine for a model, Logcaliper sizes the storage for your logs.</p>
   </div>
 </header>
 

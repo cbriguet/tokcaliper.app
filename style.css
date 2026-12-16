@@ -82,37 +82,73 @@ section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
   .nav li.anchor { display: none; }
 }
 
-/* ---- hero ---- */
+/* ---- hero: two doors, as on logcaliper.app ---- */
 .hero {
   --hero-text: #c3d3e2;
   --hero-dim:  #b2c5d7;
   background: linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 55%, var(--navy-ink) 100%);
   color: #fff;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.25rem) clamp(2.5rem, 6vw, 4.5rem);
   overflow: hidden;
 }
-.hero .grid { display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 860px) { .hero .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem; } }
-.hero h1 { color: #fff; font-size: clamp(2rem, 4.6vw, 3.1rem); margin-bottom: .5em; }
-.hero .lede { color: var(--hero-text); margin: 0 0 1.75rem; }
-.hero .asks { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .6rem; }
-.hero .asks li { display: flex; gap: .75rem; align-items: baseline; color: #fff; margin: 0; }
-.hero .asks .n { font: 600 .75rem/1 var(--mono); border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: .3rem .45rem; flex: none; }
-.hero .asks span.q { color: var(--hero-text); }
-.soon {
+.hero h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3rem); margin-bottom: .45em; }
+@media (min-width: 600px) { .hero h1 .l { display: block; } }
+.hero .lede { color: var(--hero-text); max-width: 58ch; margin: 0; }
+.hero a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: clamp(1.75rem, 3.5vw, 2.25rem); }
+.door {
+  min-width: 0; display: flex; flex-direction: column;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius); padding: 1.5rem 1.5rem 1.25rem;
+}
+.door h2 { display: flex; align-items: center; gap: .65rem; color: #fff; font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -.015em; margin: 0 0 .5rem; }
+.door h2 .n { font: 600 .8125rem/1 var(--mono); letter-spacing: 0; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: .3rem .5rem; }
+.door .desc { color: var(--hero-text); font-size: 1rem; line-height: 1.6; margin: 0 0 1.25rem; }
+.door .asks { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .45rem; font-size: 1rem; line-height: 1.5; }
+.door .asks li { margin: 0; color: #fff; }
+.door .asks span { color: var(--hero-text); }
+.door .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 0 0 .9rem; }
+.door .meta { color: var(--hero-dim); font-size: .875rem; line-height: 1.55; margin: 0; }
+.door .meta a { color: var(--hero-text); text-underline-offset: 3px; }
+.door .meta a:hover { color: #fff; }
+
+/* The two calls to action weigh the same: a dark fill, a light hairline,
+   white type, 56 px, like the profiler's button and Apple's badge. */
+.btn {
   display: inline-flex; align-items: center; min-height: 56px; padding: 0 1.4rem;
   background: #0b1117; border: 1px solid rgba(255,255,255,.55); border-radius: 10px;
-  color: #fff; font-weight: 600; font-size: 1.0625rem;
+  color: #fff; font-weight: 600; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
 }
-.hero .meta { color: var(--hero-dim); font-size: .9375rem; margin: 1rem 0 0; }
-.hero .meta a { color: var(--hero-text); }
-.hero .meta a:hover { color: #fff; }
-.hero a:focus-visible { outline-color: #fff; }
+a.btn:hover { background: #1a2836; }
+
+.shot { margin: 1.5rem 0 0; }
 .stage img {
-  width: min(300px, 80vw); margin-inline: auto; border-radius: 11.3% / 5.2%;
+  width: 240px; margin-inline: auto; border-radius: 11.3% / 5.2%;
   box-shadow: 0 30px 60px -12px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.09);
 }
-.stage figcaption { margin-top: .9rem; color: var(--hero-dim); font-size: .875rem; line-height: 1.5; text-align: center; }
+.shot figcaption { margin-top: .75rem; color: var(--hero-dim); font-size: .875rem; line-height: 1.5; text-align: center; }
+.either { margin: 1.25rem 0 0; color: var(--hero-dim); font-size: .9375rem; text-align: center; }
+
+@media (max-width: 600px) {
+  .door { padding: 1.25rem 1rem 1rem; }
+  .btn { flex: 1 1 100%; justify-content: center; }
+  .stage img { width: 220px; }
+}
+@media (min-width: 900px) {
+  .doors { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 1.5rem; }
+  .door .shot { margin-top: auto; padding-top: 1.5rem; }
+  .stage img { width: 260px; }
+}
+/* With subgrid the two doors share their rows, so headings, texts, calls to
+   action, small print and pictures start on one line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 900px) {
+    .doors { grid-template-rows: repeat(5, auto); row-gap: 0; }
+    .door { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    .door .shot { margin: 0; padding-top: 1.5rem; align-self: start; }
+  }
+}
 
 /* ---- cards ---- */
 .label { font: 600 .8125rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 1rem; }
