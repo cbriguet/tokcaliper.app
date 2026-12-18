@@ -224,3 +224,4 @@ footer li { margin: 0; }
 .badge img { width: 169px; height: 56px; }
 td .dim { color: var(--text-dim); font-weight: 400; }
 .fine { color: var(--text-dim); font-size: .875rem; margin: .75rem 0 0; max-width: 70ch; }
+.hero .who { color: var(--hero-dim); font-size: .9375rem; max-width: 62ch; margin: .9rem 0 0; padding-left: .85rem; border-left: 2px solid var(--sky); }
