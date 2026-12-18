@@ -220,3 +220,5 @@ footer li { margin: 0; }
   .doors.one .door > :not(.shot) { grid-column: 1; }
   .doors.one .door .shot { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; align-self: center; }
 }
+.badge { display: inline-block; line-height: 0; }
+.badge img { width: 169px; height: 56px; }
