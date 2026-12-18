@@ -222,3 +222,5 @@ footer li { margin: 0; }
 }
 .badge { display: inline-block; line-height: 0; }
 .badge img { width: 169px; height: 56px; }
+td .dim { color: var(--text-dim); font-weight: 400; }
+.fine { color: var(--text-dim); font-size: .875rem; margin: .75rem 0 0; max-width: 70ch; }

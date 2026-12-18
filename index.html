@@ -195,24 +195,34 @@
   <div class="wrap">
     <p class="label">Accuracy</p>
     <h2>How far to trust it</h2>
-    <p class="lede">Every figure is an estimate from published specifications, and the arithmetic is on screen so you can check it.</p>
+    <p class="lede">Memory is exact arithmetic. Speed on Apple silicon is fitted to measurements on a real Mac. Everywhere else it is an estimate from published specifications, and the arithmetic is on screen so you can check it.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Measured speeds against the app's estimates">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col" class="r">Generation</th><th scope="col" class="r">Tokcaliper</th><th scope="col" class="r">Prompt</th><th scope="col" class="r">Tokcaliper</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen3 30B-A3B <span class="dim">MoE</span></td><td class="num">66</td><td class="num">68</td><td class="num">841</td><td class="num">849</td></tr>
+          <tr><td>Qwen3 32B</td><td class="num">12.6</td><td class="num">12.7</td><td class="num">110</td><td class="num">115</td></tr>
+          <tr><td>Llama 3.1 8B</td><td class="num">50.8</td><td class="num">50.1</td><td class="num">490</td><td class="num">471</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Mac Studio, M2 Max, 64 GB. Ollama 0.32.14, Q4_K_M, F16 cache, 8k context window, a prompt of about 2,600 to 2,800 tokens. Tokens a second, measured then estimated; median of three runs, 15 and 17 December 2026.</p>
+
     <div class="cards">
       <article class="card">
         <h3>Memory: exact</h3>
         <p>Weights are parameters times bits per weight. The KV cache is computed layer by layer from the model's own shape, not fitted: Llama 3.1 8B at 8k of context comes to 1.00 GiB, the figure llama.cpp prints.</p>
       </article>
       <article class="card">
-        <h3>Dense models: close</h3>
-        <p>Generation is bound by memory bandwidth, so speed is bandwidth over the bytes read per token. For dense models that is the limit every runner hits, and the published measurements seen so far agree with it.</p>
+        <h3>Apple silicon: measured</h3>
+        <p>Generation reads the active weights and the cache at 66% of peak bandwidth, and a mixture of experts pays 5.8 ms more per token to route between them. That is what made the first estimate for Qwen3 30B-A3B, 112 tokens a second, read nearly twice too high. Fitted on one chip and one runner: llama.cpp or MLX run directly may be faster.</p>
       </article>
       <article class="card">
-        <h3>Mixture-of-experts: optimistic</h3>
-        <p>When only a few billion parameters are active, a fixed cost per token starts to matter, and the formula does not charge it yet. Expect MoE speeds to read high until it is measured and corrected.</p>
+        <h3>Everything else: estimated</h3>
+        <p>NVIDIA cards and the other machines use bandwidth alone, at 80%, with no fixed cost per token, so mixture-of-experts speeds there may still read high. Prompt processing across vendors is the least certain figure. A measurement from one card would settle both: <a href="#contact">send yours</a>.</p>
       </article>
     </div>
-    <!-- PLACEHOLDER: replace with the measured Qwen3 30B-A3B and Qwen3 32B
-         figures on the M2 Max once the benchmark thread has them. -->
-    <p class="note">Measurements on an M2 Max are under way, starting with Qwen3 30B-A3B against the dense Qwen3 32B. This section will carry them next to the app's estimates.</p>
 
     <div class="stats">
       <div class="stat"><div class="v">18</div><div class="k">models</div></div>

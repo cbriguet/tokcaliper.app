@@ -56,8 +56,8 @@
 
     <details>
       <summary>The speed I measure is not the speed it shows</summary>
-      <p>Generation speed is estimated as 80% of the machine's memory bandwidth divided by the bytes read for each token: the active weights plus the KV cache. Prompt processing is estimated from the chip's compute. Runners differ, and so do their versions, settings and the length of your prompt, so expect to be within a band rather than on the number.</p>
-      <p>Two known gaps. Mixture-of-experts models, such as Qwen3 30B-A3B and gpt-oss, read optimistic, because a fixed cost per token is not charged yet. Prompt processing on non-Apple machines is the least certain figure. Measurements are the fix: if you send yours, they will be used.</p>
+      <p>Generation speed is estimated from the machine's memory bandwidth divided by the bytes read for each token: the active weights plus the KV cache. On a Mac a mixture-of-experts model also pays a small fixed cost per token. Prompt processing is estimated from the chip's compute. Runners differ, and so do their versions, settings and the length of your prompt, so expect to be within a band rather than on the number.</p>
+      <p>On Apple silicon the estimates are fitted to three models measured on an M2 Max with Ollama, and land within 5% of them; the figures are on the <a href="/#trust">home page</a>. Off Apple silicon they are unmeasured: mixture-of-experts models there may read high, and prompt processing is the least certain figure. Measurements are the fix: if you send yours, they will be used.</p>
     </details>
 
     <details>
