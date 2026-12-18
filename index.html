@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=2026121702">
+<link rel="stylesheet" href="/style.css?v=2026121703">
 
 <script type="application/ld+json">
 {
@@ -73,9 +73,10 @@
     <ul>
       <li class="anchor"><a href="#tabs">The app</a></li>
       <li class="anchor"><a href="#trust">Accuracy</a></li>
+      <li><a href="/concepts/">Concepts</a></li>
       <li><a href="/support/">Support</a></li>
-      <li><a href="/privacy/">Privacy</a></li>
-      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+      <li class="anchor"><a href="/privacy/">Privacy</a></li>
+      <li class="anchor"><a href="https://logcaliper.app/">Logcaliper</a></li>
     </ul>
   </div>
 </nav>
@@ -86,7 +87,7 @@
   <div class="wrap">
     <h1><span class="l">Pick a model and a machine,</span> <span class="l">then see if it runs well.</span></h1>
     <p class="lede">Running an open-weights model locally turns on two numbers, the memory it needs and the speed it reaches. Most of the time both are guessed.</p>
-    <p class="who">For people who already run models with llama.cpp, Ollama or MLX, or are pricing a machine to do it. It speaks their language: quantizations, KV cache, tokens a second, time to first token.</p>
+    <p class="who">For people who already run models with llama.cpp, Ollama or MLX, or are pricing a machine to do it. It speaks their language: quantizations, KV cache, tokens a second, time to first token. New to some of them? <a href="/concepts/">The seven numbers, explained with pictures</a>.</p>
 
     <div class="doors one">
       <article class="door" aria-labelledby="door-app">
@@ -111,7 +112,7 @@
               <img src="/images/app/fit.png" width="414" height="900" alt="Tokcaliper's Fit tab on iPhone: Llama 3.3 70B at Q4_K_M on an M4 Max with 64 GB needs 45.3 GiB with 8,192 tokens of context, a tight fit with 2.71 GiB spare of the 48.0 the GPU may use. Below, the three-column wheel of model, quantization and machine." fetchpriority="high">
             </picture>
           </div>
-          <figcaption>A 70B model on a 64 GB Mac: it fits, just. The wheel at the bottom is the whole input.</figcaption>
+          <figcaption>A 70B model on a 64 GB Mac: tight, with 2.7 GiB to spare. The wheel at the bottom is the whole input.</figcaption>
         </figure>
       </article>
 

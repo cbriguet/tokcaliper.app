@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6848414368">
+<title>Running an LLM locally: the seven numbers that matter — Tokcaliper</title>
+<meta name="description" content="Quantization, the KV cache, the memory budget, prefill and decode, mixture of experts, offloading, and what fast enough means, each explained in a paragraph and a picture, with real figures.">
+<link rel="canonical" href="https://tokcaliper.app/concepts/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tokcaliper.app/concepts/">
+<meta property="og:site_name" content="Tokcaliper">
+<meta property="og:title" content="Running an LLM locally: the seven numbers that matter">
+<meta property="og:description" content="Quantization, KV cache, memory budget, prefill and decode, mixture of experts, offloading and what fast enough means, each in a paragraph and a picture.">
+<meta property="og:image" content="https://tokcaliper.app/images/brand/logo-1024.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@cbriguet">
+<meta name="theme-color" content="#334F71">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=2026121703">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
+    <ul>
+      <li><a href="/concepts/" aria-current="page">Concepts</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li class="anchor"><a href="/privacy/">Privacy</a></li>
+      <li class="anchor"><a href="https://logcaliper.app/">Logcaliper</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="page" tabindex="-1">
+  <div class="wrap text">
+    <p class="count">Concepts</p>
+    <h1>The seven numbers that decide whether a model runs well</h1>
+    <p class="lede">Whether an open-weights model runs on a machine, and whether it runs well enough to use, comes down to a handful of ideas. Each one here gets a paragraph and a picture. The figures are the ones Tokcaliper gives, at Q4_K_M with 8k of context unless a figure says otherwise.</p>
+    <ol class="toc">
+      <li><a href="#quantization">Quantization</a></li>
+      <li><a href="#kv-cache">KV cache</a></li>
+      <li><a href="#budget">Memory budget</a></li>
+      <li><a href="#prefill-decode">Prefill and decode</a></li>
+      <li><a href="#moe">Mixture of experts</a></li>
+      <li><a href="#offload">Spilling over</a></li>
+      <li><a href="#fast-enough">Fast enough</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section class="concept" id="quantization" style="margin-top:2.5rem">
+    <div class="wrap text">
+      <h2><span class="n">1</span> Quantization: how big the model is</h2>
+      <p class="gist">A model is billions of numbers, its <b>weights</b>. Stored at full 16-bit precision, an 8-billion-parameter model is 15 GiB. <b>Quantization</b> stores each weight in fewer bits, so the same model shrinks to a third of that at 4 to 5 bits, the usual compromise. Go much lower and the answers get noticeably worse.</p>
+      <figure class="figure">
+        <h3>Llama 3.1 8B, size of the weights</h3>
+        <div class="bars">
+          <span class="k">F16 <small>16 bits</small></span><span class="t"><i style="width:100%"></i></span><span class="v">15.0 GiB</span>
+          <span class="k">Q8_0 <small>8.5</small></span><span class="t"><i style="width:53%"></i></span><span class="v">8.0 GiB</span>
+          <span class="k">Q4_K_M <small>4.9</small></span><span class="t"><i style="width:30.5%"></i></span><span class="v">4.6 GiB</span>
+          <span class="k">Q3_K_M <small>4.0</small></span><span class="t"><i style="width:25%"></i></span><span class="v">3.7 GiB</span>
+          <span class="k">IQ2_XXS <small>2.4</small></span><span class="t"><i style="width:14.8%"></i></span><span class="v">2.2 GiB</span>
+        </div>
+        <figcaption>Size is parameters × bits per weight ÷ 8. The bits are averages: a format keeps a few parts at higher precision.</figcaption>
+      </figure>
+      <p class="inapp"><b>In Tokcaliper:</b> the middle column of the wheel. It changes both the memory and the speed, because a smaller model is also less to read for every token.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="concept alt" id="kv-cache">
+    <div class="wrap text">
+      <h2><span class="n">2</span> The KV cache: memory for the conversation</h2>
+      <p class="gist">While it works, a model keeps a note of every token in its context, for every layer: the <b>KV cache</b>. It grows in step with the context. At 8k tokens it is small; at 128k it can be bigger than the model itself.</p>
+      <figure class="figure">
+        <h3>Llama 3.1 8B, KV cache by context length</h3>
+        <div class="bars">
+          <span class="k">4k tokens</span><span class="t"><i class="s" style="width:3.1%"></i><span class="mark" style="left:28.6%"></span></span><span class="v">0.5 GiB</span>
+          <span class="k">8k</span><span class="t"><i class="s" style="width:6.25%"></i><span class="mark" style="left:28.6%"></span></span><span class="v">1 GiB</span>
+          <span class="k">32k</span><span class="t"><i class="s" style="width:25%"></i><span class="mark" style="left:28.6%"></span></span><span class="v">4 GiB</span>
+          <span class="k">128k</span><span class="t"><i class="s" style="width:100%"></i><span class="mark" style="left:28.6%"></span></span><span class="v">16 GiB</span>
+        </div>
+        <ul class="legend"><li><i class="s"></i> KV cache at 16-bit precision</li><li><i class="line"></i> the model's own weights at Q4_K_M, 4.6 GiB</li></ul>
+      </figure>
+      <p>Two things shrink it. Storing the cache at 8 bits instead of 16 halves it. And some models, Gemma 3 among them, let most layers look only at a recent window, so only a few layers keep the whole context:</p>
+      <figure class="figure">
+        <h3>Gemma 3 27B at 32k tokens</h3>
+        <div class="bars">
+          <span class="k">If every layer kept it all</span><span class="t"><i class="g" style="width:100%"></i></span><span class="v">15.5 GiB</span>
+          <span class="k">10 of 62 layers do</span><span class="t"><i class="s" style="width:18.8%"></i></span><span class="v">2.9 GiB</span>
+        </div>
+        <figcaption>Many calculators charge the first figure. Tokcaliper charges the second.</figcaption>
+      </figure>
+      <p class="inapp"><b>In Tokcaliper:</b> the Context slider on Fit, and the KV precision control on Breakdown.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="concept" id="budget">
+    <div class="wrap text">
+      <h2><span class="n">3</span> The memory budget: what the GPU may actually use</h2>
+      <p class="gist">Weights, KV cache and a little working space for the runner have to fit in the memory the GPU can use. On a Mac that is not all of it: macOS lets the GPU take about <b>three quarters</b> of unified memory. On a graphics card it is the card's memory, less a little for the driver.</p>
+      <figure class="figure">
+        <h3>Llama 3.3 70B on a 64 GB Mac</h3>
+        <div class="stack" role="img" aria-label="Weights 40.3 GiB, KV cache 2.5 GiB and runtime 2.5 GiB make 45.3 GiB, against a budget of 48 GiB out of 64.">
+          <i class="w" style="width:62.9%"></i><i class="kv" style="width:3.9%"></i><i class="rt" style="width:3.9%"></i>
+          <span class="line" style="left:75%"></span>
+        </div>
+        <div class="scale"><span>0</span><span>16</span><span>32</span><span>48</span><span>64 GiB</span></div>
+        <ul class="legend"><li><i></i> weights 40.3</li><li><i class="s"></i> KV cache 2.5</li><li><i class="g"></i> runtime 2.5</li><li><i class="line"></i> budget 48</li></ul>
+        <figcaption>45.3 of 48 GiB is 94% of the budget: it runs, with 2.7 GiB to spare, and Tokcaliper calls that tight. Tokcaliper calls up to 85% of the budget <span class="chip good">fits</span>, up to 100% <span class="chip caution">tight</span>, and beyond that <span class="chip bad">over</span>.</figcaption>
+      </figure>
+      <p>The limit on a Mac can be raised with <code>sudo sysctl iogpu.wired_limit_mb=…</code>, at the cost of memory for everything else.</p>
+      <p class="inapp"><b>In Tokcaliper:</b> the Fit tab, and its Breakdown.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="concept alt" id="prefill-decode">
+    <div class="wrap text">
+      <h2><span class="n">4</span> Prefill and decode: the wait, then the flow</h2>
+      <p class="gist">An answer comes in two phases. First the model reads your whole prompt at once, the <b>prefill</b>; that is the wait before anything appears, the <b>time to first token</b>. Then it writes the answer one token at a time, the <b>decode</b>, measured in <b>tokens a second</b>. They are limited by different things.</p>
+      <figure class="figure">
+        <h3>A 2,000-token prompt and a 200-token answer, M2 Max</h3>
+        <p style="margin:0 0 .4rem;font-size:.9375rem">Qwen3 32B</p>
+        <div class="timeline" style="width:100%"><span class="pf" style="flex:0 0 51%">reading the prompt, 17 s</span><span class="dc"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+        <div class="tl-labels"><span style="flex:0 0 51%">first token after 17 s</span><span>then 11.9 tokens a second, 17 s more</span></div>
+        <p style="margin:1.1rem 0 .4rem;font-size:.9375rem">Qwen3 30B-A3B</p>
+        <div class="timeline" style="width:17%;min-width:90px"><span class="pf" style="flex:0 0 42%"></span><span class="dc"><span></span><span></span><span></span><span></span><span></span></span></div>
+        <div class="tl-labels"><span>2.4 s, then 60 tokens a second: done in under 6 s</span></div>
+        <figcaption>Drawn to the same scale. Each blue block is ten tokens.</figcaption>
+      </figure>
+      <div class="two">
+        <div class="figure">
+          <h3>Prefill is compute</h3>
+          <p style="margin:0">Every prompt token is processed in parallel, so the limit is how many calculations the chip does a second.</p>
+          <p class="formula">compute ÷ (2 × active parameters)</p>
+        </div>
+        <div class="figure">
+          <h3>Decode is memory bandwidth</h3>
+          <p style="margin:0">Every new token means reading all the active weights and the cache again, so the limit is how fast memory is read.</p>
+          <p class="formula">bandwidth ÷ bytes read per token</p>
+        </div>
+      </div>
+      <p style="margin-top:1.25rem">That is why a Mac with fast memory decodes well but can be slow to start on a long prompt, and why a graphics card, with far more compute, starts almost at once.</p>
+      <p class="inapp"><b>In Tokcaliper:</b> the Speed tab, and Per token for the arithmetic.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="concept" id="moe">
+    <div class="wrap text">
+      <h2><span class="n">5</span> Mixture of experts: big to store, quick to run</h2>
+      <p class="gist">A <b>mixture-of-experts</b> model is split into many small experts, and only a few of them work on each token. So it needs memory for all of it, but reads only a fraction per token. In the name Qwen3 30B-A3B, the 30B is what you store and the A3B, about 3 billion, is what is active.</p>
+      <figure class="figure">
+        <h3>Two models of the same size, M2 Max</h3>
+        <div class="bars">
+          <span class="k">Qwen3 32B <small>stored</small></span><span class="t"><i class="g" style="width:100%"></i></span><span class="v">18.7 GiB</span>
+          <span class="k"><small>read per token</small></span><span class="t"><i style="width:100%"></i></span><span class="v">18.7 GiB</span>
+          <span class="k">Qwen3 30B-A3B <small>stored</small></span><span class="t"><i class="g" style="width:93%"></i></span><span class="v">17.4 GiB</span>
+          <span class="k"><small>read per token</small></span><span class="t"><i style="width:10.2%"></i></span><span class="v">1.9 GiB</span>
+        </div>
+        <figcaption>Same memory, five times the speed: 11.9 against 60 tokens a second. Not ten times, because routing each token to its experts costs a fixed few milliseconds, which Tokcaliper measured on an M2 Max.</figcaption>
+      </figure>
+      <p class="inapp"><b>In Tokcaliper:</b> the wheel's second line under a model's name shows both, such as "30.5B · 3.3B active".</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="concept alt" id="offload">
+    <div class="wrap text">
+      <h2><span class="n">6</span> Spilling over: when it does not fit</h2>
+      <p class="gist">If a model is over budget, a Mac starts swapping to its SSD and becomes unusable. A PC with a graphics card can instead keep part of the model in ordinary system memory, the <b>offload</b>. It runs, but the part in system memory is read slowly and processed on the CPU, and the first token suffers most.</p>
+      <figure class="figure">
+        <h3>Llama 3.3 70B, two ways</h3>
+        <div class="bars">
+          <span class="k">64 GB Mac <small>tokens a second</small></span><span class="t"><i style="width:100%"></i></span><span class="v">5.7</span>
+          <span class="k">RTX 4090, 24 GB</span><span class="t"><i style="width:44%"></i></span><span class="v">2.5</span>
+          <span class="k">64 GB Mac <small>first token</small></span><span class="t"><i class="s" style="width:12%"></i></span><span class="v">37 s</span>
+          <span class="k">RTX 4090, 24 GB</span><span class="t"><i class="s" style="width:100%"></i></span><span class="v">5 min</span>
+        </div>
+        <figcaption>On the card, 55% of the weights live in system memory. Generation is merely slow; the 2,000-token prompt takes about five minutes to read.</figcaption>
+      </figure>
+      <p class="inapp"><b>In Tokcaliper:</b> Fit shows what spills, and Speed shows the cost.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="concept" id="fast-enough">
+    <div class="wrap text">
+      <h2><span class="n">7</span> Fast enough, for what?</h2>
+      <p class="gist">People read about <b>5.5 tokens a second</b>, so anything you watch needs at least that. Work you hand off and wait for needs much more, because it is judged on how long the whole job takes. Tokcaliper rates each speed against five kinds of work:</p>
+      <figure class="figure">
+        <h3>Generation speed, tokens a second</h3>
+        <div class="bars">
+          <span class="k">Chat</span><span class="t"><i style="left:0;width:8.3%;background:var(--bad);opacity:.55"></i><i style="left:8.3%;width:16.7%;background:var(--caution);opacity:.6"></i><i style="left:25%;width:75%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">5 · 15</span>
+          <span class="k">Long-form</span><span class="t"><i style="left:0;width:13.3%;background:var(--bad);opacity:.55"></i><i style="left:13.3%;width:20%;background:var(--caution);opacity:.6"></i><i style="left:33.3%;width:66.7%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">8 · 20</span>
+          <span class="k">Agent loop</span><span class="t"><i style="left:0;width:25%;background:var(--bad);opacity:.55"></i><i style="left:25%;width:41.7%;background:var(--caution);opacity:.6"></i><i style="left:66.7%;width:33.3%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">15 · 40</span>
+          <span class="k">Coding</span><span class="t"><i style="left:0;width:33.3%;background:var(--bad);opacity:.55"></i><i style="left:33.3%;width:50%;background:var(--caution);opacity:.6"></i><i style="left:83.3%;width:16.7%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">20 · 50</span>
+          <span class="k">Reasoning</span><span class="t"><i style="left:0;width:41.7%;background:var(--bad);opacity:.55"></i><i style="left:41.7%;width:58.3%;background:var(--caution);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">25 · 60</span>
+          <span></span><span class="scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></span><span></span>
+        </div>
+        <ul class="legend"><li><i style="background:var(--bad);opacity:.55"></i> too slow</li><li><i style="background:var(--caution);opacity:.6"></i> usable</li><li><i style="background:var(--good);opacity:.6"></i> good</li><li><i class="line"></i> Qwen3 32B on an M2 Max, 11.9</li></ul>
+        <figcaption>The two numbers are the floor and the good speed. The same 11.9 tokens a second is fine for chat and too slow for coding. Each kind of work also has a limit on the first-token wait, from 1 s for coding to 10 s for long-form.</figcaption>
+      </figure>
+      <p class="inapp"><b>In Tokcaliper:</b> the Usable tab names what holds each one back: generation, prompt reading, context or memory. The thresholds are a judgement, and <a href="/#workloads">open to argument</a>.</p>
+    </div>
+  </section>
+
+  <section class="concept alt">
+    <div class="wrap text">
+      <h2>Try it on your own machine</h2>
+      <p class="gist">Tokcaliper does all of this for 18 models and 20 machines, on one wheel, free on iPhone.</p>
+      <p><a class="badge" href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-concepts&amp;mt=8"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1797494400" alt="Download Tokcaliper on the App Store" width="169" height="56" loading="lazy"></a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Christophe Briguet</span>
+    <ul>
+      <li><a href="/">tokcaliper.app</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
