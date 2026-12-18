@@ -62,6 +62,19 @@
   ]
 }
 </script>
+<!-- Analytics: GoatCounter, cookieless and no personal data. Listed on
+     /privacy/. Set GC_CODE to "GC_CODE" to switch every page off. -->
+<script>
+(function () {
+  var GC_CODE = "tokcaliper";           // https://tokcaliper.goatcounter.com
+  if (GC_CODE === "GC" + "_CODE") return;   // switched off: do nothing
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 
@@ -99,7 +112,7 @@
           <div><dt>Better</dt><dd>an M5 Ultra with 96 GB, 18 tokens a second, $5,499</dd></div>
         </dl>
         <div class="cta">
-          <a class="badge" href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-hero&amp;mt=8">
+          <a class="badge" href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-hero&amp;mt=8" data-goatcounter-click="appstore-from-hero">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1797494400" alt="Download Tokcaliper on the App Store" width="169" height="56" loading="eager">
           </a>
         </div>
@@ -244,7 +257,7 @@
   <div class="wrap">
     <span>&copy; 2026 Christophe Briguet</span>
     <ul>
-      <li><a href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-footer&amp;mt=8">App Store</a></li>
+      <li><a href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-footer&amp;mt=8" data-goatcounter-click="appstore-from-footer">App Store</a></li>
       <li><a href="/support/">Support</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="https://logcaliper.app/">Logcaliper</a></li>
