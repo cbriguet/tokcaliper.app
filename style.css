@@ -299,3 +299,39 @@ td .dim { color: var(--text-dim); font-weight: 400; }
 .go-on { margin: 1.75rem 0 0; font-weight: 600; }
 .go-on a { text-decoration: none; }
 .go-on a:hover { text-decoration: underline; }
+
+/* ---- concepts, plain version: a question, a comparison, a picture ---- */
+.concept .plain { font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; max-width: 34ch; margin: 0 0 1.25rem; }
+.concept .like { color: var(--text-dim); font-size: 1.0625rem; max-width: 58ch; }
+.concept .like b { color: var(--text); font-weight: 600; }
+.ig { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.4rem 1.35rem 1.2rem; margin: 1.5rem 0; }
+.ig .cap { color: var(--text-dim); font-size: .875rem; margin: 1rem 0 0; }
+.num-line { font-size: .9375rem; margin: 1rem 0 0; }
+.num-line b { font-weight: 650; }
+.curious { margin-top: 1rem; border: 0; padding: 0; }
+.curious summary { font-size: .9375rem; color: var(--accent); font-weight: 600; }
+.curious[open] { background: var(--bg-alt); border-radius: 10px; padding: .9rem 1.1rem; }
+.alt .curious[open] { background: var(--surface); }
+.curious p { font-size: .9375rem; color: var(--text-dim); }
+/* tokens */
+.toks { display: flex; flex-wrap: wrap; gap: .35rem; font-size: 1.25rem; }
+.toks span { background: color-mix(in srgb, var(--bar-2) 45%, transparent); border-radius: 6px; padding: .2rem .45rem; }
+.toks span:nth-child(even) { background: color-mix(in srgb, var(--bar) 30%, transparent); }
+/* three sizes of one model */
+.sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; text-align: center; }
+.sizes .box { background: var(--bar); border-radius: 8px; margin: 0 auto .6rem; width: 70%; }
+.sizes .digits { font-family: var(--mono); font-size: 1.0625rem; }
+.sizes .lab { color: var(--text-dim); font-size: .875rem; }
+.sizes .gb { font-weight: 650; font-size: 1.125rem; }
+/* expert grid */
+.experts { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; max-width: 420px; }
+.experts i { aspect-ratio: 1; border-radius: 3px; background: var(--rule); }
+.experts i.on { background: var(--bar); }
+/* desk and warehouse */
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.place { border: 1px solid var(--rule); border-radius: 12px; padding: 1rem; }
+.place .t { font-weight: 650; }
+.place .s { color: var(--text-dim); font-size: .875rem; }
+.place .big { font-size: 1.75rem; font-weight: 650; letter-spacing: -.02em; margin: .4rem 0 .1rem; }
+.place.fast { border-color: var(--bar); }
+@media (max-width: 520px) { .sizes .digits { font-size: .9375rem; } .places { grid-template-columns: 1fr; } }
