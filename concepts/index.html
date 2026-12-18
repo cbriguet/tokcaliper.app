@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6848414368">
-<title>How running an AI model on your own computer works, in eight pictures — Tokcaliper</title>
+<title>How running an AI model on your own computer works, in eight experiments — Tokcaliper</title>
 <meta name="description" content="Tokens, model size, the conversation's memory, what fits, reading and writing, experts, spilling over and what fast enough means. Each in one sentence, one comparison and one picture.">
 <link rel="canonical" href="https://tokcaliper.app/concepts/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tokcaliper.app/concepts/">
 <meta property="og:site_name" content="Tokcaliper">
-<meta property="og:title" content="How running an AI model on your own computer works, in eight pictures">
-<meta property="og:description" content="Each idea in one sentence, one everyday comparison and one picture, with real figures.">
+<meta property="og:title" content="How running an AI model on your own computer works, in eight experiments">
+<meta property="og:description" content="Eight ideas, each with knobs to turn, using the same arithmetic as the Tokcaliper app.">
 <meta property="og:image" content="https://tokcaliper.app/images/brand/logo-1024.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@cbriguet">
@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=2026121705">
+<link rel="stylesheet" href="/style.css?v=2026121707">
 </head>
 <body>
 
@@ -40,169 +40,145 @@
 <main id="main" class="page" tabindex="-1">
   <div class="wrap text">
     <p class="count">Concepts</p>
-    <h1>How running an AI model on your own computer works, in eight pictures</h1>
-    <p class="lede">You can run a chatbot like ChatGPT on your own Mac or PC, with models that are free to download. Whether it runs, and whether it runs well, comes down to eight ideas. Each gets one sentence, one everyday comparison and one picture. The technical detail is folded away under "For the curious".</p>
-    <ol class="toc">
-      <li><a href="#tokens">Tokens</a></li>
-      <li><a href="#quantization">Model size</a></li>
-      <li><a href="#kv-cache">Conversation memory</a></li>
-      <li><a href="#budget">What fits</a></li>
-      <li><a href="#prefill-decode">Reading and writing</a></li>
-      <li><a href="#moe">Experts</a></li>
-      <li><a href="#offload">Spilling over</a></li>
-      <li><a href="#fast-enough">Fast enough</a></li>
-    </ol>
+    <h1>How running an AI model on your own computer works, in eight experiments</h1>
+    <p class="lede">You can run a chatbot like ChatGPT on your own Mac or PC, with models that are free to download. It comes down to three questions:</p>
+    <ul class="short-q">
+      <li><b>Does it fit?</b> <a href="#quantization">Model size</a>, <a href="#kv-cache">conversation memory</a>, <a href="#budget">what fits</a>, <a href="#offload">spilling over</a>.</li>
+      <li><b>How fast is it?</b> <a href="#tokens">Tokens</a>, <a href="#prefill-decode">reading and writing</a>, <a href="#moe">experts</a>.</li>
+      <li><b>Is that fast enough?</b> <a href="#fast-enough">For chat, writing, agents, coding, reasoning</a>.</li>
+    </ul>
+    <p class="lede" style="margin-top:1rem">Each idea has an everyday comparison and knobs to turn. The figures move as you do, using the same arithmetic as the Tokcaliper app.</p>
   </div>
 
   <section class="concept" id="tokens" style="margin-top:2.5rem">
     <div class="wrap text">
       <h2><span class="n">1</span> What is a token?</h2>
       <p class="plain">A model reads and writes in small pieces of words called tokens.</p>
-      <p class="like">A token is <b>about three quarters of an English word</b>. Speed is counted in tokens a second, the way a printer is rated in pages a minute.</p>
-      <figure class="ig">
-        <div class="toks" aria-label="The sentence split into tokens"><span>Running</span><span> models</span><span> local</span><span>ly</span><span> is</span><span> fun</span><span>!</span></div>
-        <p class="cap">Five words and a mark, seven tokens. Illustrative: each model cuts words its own way.</p>
-      </figure>
-      <p class="num-line"><b>The number to remember:</b> you read about <b>5.5 tokens a second</b>. A model slower than that feels slower than your eyes.</p>
+      <p class="like">A token is <b>about three quarters of an English word</b>, and speed is counted in tokens a second. Watch a model write, with a dotted outline moving at the speed you read:</p>
+      <div class="ig lab">
+        <div class="ctrls"><label class="ctl"><span>Writing speed <output id="tk-speed-o"></output></span><input type="range" id="tk-speed" min="0" max="100" value="45" step="1"></label></div>
+        <div class="readout"><span class="big" id="tk-big"></span><span class="sub" id="tk-sub"></span></div>
+        <div class="stream" id="tk-stream" aria-live="off"></div>
+        <p style="margin:.75rem 0 0"><button class="btn-small" id="tk-play" type="button">Play</button></p>
+        <p class="try"><b>Try:</b> set it to 3: you catch up with the model and wait for each word. Then 30: the text runs away from you. Most people read about <b>5.5 tokens a second</b>.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>The coloured pieces are an illustration: each model splits text its own way, and other languages and computer code take more tokens per word.</p></details>
     </div>
   </section>
-
   <section class="concept alt" id="quantization">
     <div class="wrap text">
       <h2><span class="n">2</span> How big is a model?</h2>
       <p class="plain">A model is billions of numbers, and you choose how precisely to store them.</p>
-      <p class="like">Like saving a photo at a lower quality: <b>a much smaller file that looks almost the same</b>. Store too coarsely and the answers start to get worse. This is called quantization.</p>
-      <figure class="ig">
-        <div class="sizes">
-          <div><div class="box" style="height:150px"></div><div class="digits">0.71938</div><div class="gb">15 GB</div><div class="lab">full precision</div></div>
-          <div><div class="box" style="height:80px"></div><div class="digits">0.719</div><div class="gb">8 GB</div><div class="lab">8-bit</div></div>
-          <div><div class="box" style="height:46px"></div><div class="digits">0.72</div><div class="gb">4.6 GB</div><div class="lab">4-bit, the usual choice</div></div>
-        </div>
-        <p class="cap">The same 8-billion-number model, Llama 3.1 8B, stored three ways.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>Size is parameters × bits per weight ÷ 8. Q4_K_M, the common 4-bit format, averages 4.9 bits because it keeps a few parts at higher precision. Below about 4 bits quality falls off faster. The app's middle wheel column is this choice. The sizes here are in GiB, 1,024³ bytes.</p>
-      </details>
+      <p class="like">The "8B" in a name means 8 billion numbers. More numbers usually means a more capable model: an 8B handles simple chat, a 70B comes much closer to the big online assistants. Storing each number with fewer bits is like saving a photo at lower quality: <b>a much smaller file that looks almost the same</b>, until you go too far. This is called quantization.</p>
+      <div class="ig lab">
+        <div class="ctrls"><label class="ctl"><span>Model</span><select id="sz-model"><option value="llama32-3b">Llama 3.2 3B, small</option><option value="llama31-8b">Llama 3.1 8B, small</option><option value="gemma3-27b">Gemma 3 27B, medium</option><option value="qwen3-30b">Qwen3 30B-A3B, medium, experts</option><option value="qwen3-32b">Qwen3 32B, medium</option><option value="llama33-70b" selected>Llama 3.3 70B, large</option><option value="gptoss-120b">gpt-oss 120B, large, experts</option><option value="llama31-405b">Llama 3.1 405B, huge</option></select></label><div class="ctl"><span>Bits per number</span><div class="seg" role="radiogroup" aria-label="Bits per number"><label><input type="radio" name="sz-bits" value="16"><span>16</span></label><label><input type="radio" name="sz-bits" value="8.5"><span>8</span></label><label><input type="radio" name="sz-bits" value="6.57"><span>6</span></label><label><input type="radio" name="sz-bits" value="5.71"><span>5</span></label><label><input type="radio" name="sz-bits" value="4.9" checked><span>4</span></label><label><input type="radio" name="sz-bits" value="4"><span>3</span></label><label><input type="radio" name="sz-bits" value="2.38"><span>2</span></label></div></div></div>
+        <div class="readout"><span class="big" id="sz-big"></span><span class="sub" id="sz-sub"></span></div>
+        <div class="axis" aria-hidden="true"><div class="axis-track"><i id="sz-fill"></i></div><div class="axis-ticks" id="sz-ticks"></div></div>
+        <p class="cap" id="sz-quality"></p>
+        <p style="margin:1rem 0 0;font-size:.875rem;color:var(--text-dim)">Runs on, with a typical conversation:</p>
+        <div class="fitrow" id="sz-fits"></div>
+        <p class="try"><b>Try:</b> Llama 3.3 70B at 16 bits, then at 4. The same model goes from needing a workstation to fitting a 64 GB Mac.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>Size is parameters × bits ÷ 8. The buttons use the real average bits of common formats: the usual "4-bit" one, Q4_K_M, averages 4.9 bits because it keeps a few parts more precisely. The quality notes are a rough guide, not a measurement; big models cope with fewer bits better than small ones. Sizes on this page are in GB as memory is sold, 1,024³ bytes.</p></details>
     </div>
   </section>
-
   <section class="concept" id="kv-cache">
     <div class="wrap text">
       <h2><span class="n">3</span> Why do long conversations need more memory?</h2>
-      <p class="plain">The model keeps notes on everything said so far, and the notes grow with the conversation.</p>
-      <p class="like">Like a <b>meeting's minutes</b>: an hour fills a page, a week fills a binder. Give a model a whole book to read and its notes can outgrow the model itself.</p>
-      <figure class="ig">
+      <p class="plain">The model keeps notes on everything said so far, and the notes grow with every message.</p>
+      <p class="like">Like a <b>meeting's minutes</b>: an hour fills a page, a week fills a binder. Give a model a whole book to read and its notes can outgrow the model itself. The notes can be compressed too, like the model in 2.</p>
+      <div class="ig lab">
+        <div class="ctrls"><label class="ctl"><span>Model</span><select id="kv-model"><option value="llama31-8b" selected>Llama 3.1 8B, small</option><option value="gemma3-27b">Gemma 3 27B, medium</option><option value="qwen3-30b">Qwen3 30B-A3B, medium, experts</option><option value="llama33-70b">Llama 3.3 70B, large</option><option value="gptoss-120b">gpt-oss 120B, large, experts</option></select></label><label class="ctl"><span>Conversation length <output id="kv-ctx-o"></output></span><input type="range" id="kv-ctx" min="0" max="7" value="3" step="1"><small class="hint">each step doubles it</small></label><div class="ctl"><span>Notes compressed to</span><div class="seg" role="radiogroup" aria-label="Notes compressed to"><label><input type="radio" name="kv-prec" value="2" checked><span>16-bit</span></label><label><input type="radio" name="kv-prec" value="1.0625"><span>8-bit</span></label><label><input type="radio" name="kv-prec" value="0.5625"><span>4-bit</span></label></div></div></div>
         <div class="bars">
-          <span class="k">A long article <small>8k tokens</small></span><span class="t"><i class="s" style="width:6.25%"></i></span><span class="v">1 GB</span>
-          <span class="k">A short book <small>32k</small></span><span class="t"><i class="s" style="width:25%"></i></span><span class="v">4 GB</span>
-          <span class="k">A novel <small>128k</small></span><span class="t"><i class="s" style="width:100%"></i></span><span class="v">16 GB</span>
-          <span class="k">The model itself</span><span class="t"><i class="" style="width:28.6%"></i></span><span class="v">4.6 GB</span>
+          <span class="k">Notes</span><span class="t"><i class="s" id="kv-notes"></i><span class="mark" id="kv-mark"></span></span><span class="v" id="kv-notes-v"></span>
+          <span class="k">The model, 4-bit</span><span class="t"><i id="kv-model-b"></i></span><span class="v" id="kv-model-v"></span>
         </div>
-        <p class="cap">Notes for Llama 3.1 8B, against the size of the 4-bit model.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>These notes are the KV cache: two vectors per token per layer. Storing them at 8 bits instead of 16 halves them. Some models, Gemma 3 among them, let most layers keep only recent tokens: at 32k tokens Gemma 3 27B needs 2.9 GiB of cache where a naive count says 15.5. The app's Context slider sets the length.</p>
-      </details>
+        <p class="cap" id="kv-cap"></p>
+        <p class="try"><b>Try:</b> Llama 3.1 8B, slide to a novel: the notes pass the line where they outgrow the model. Then pick Gemma 3 27B, a bigger model, and slide again: its notes grow far more slowly, because most of its layers only remember the last thousand tokens.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>These notes are the KV cache: two vectors per token for every layer, so they grow in step with the conversation. Gemma 3 and gpt-oss limit most layers to a recent window, which is why their notes grow so slowly. The scale stays fixed for each model, so you see the notes grow and the model stay put.</p></details>
     </div>
   </section>
-
   <section class="concept alt" id="budget">
     <div class="wrap text">
       <h2><span class="n">4</span> Will it fit?</h2>
-      <p class="plain">The model, its notes and a little working space all have to fit in the memory the graphics chip may use.</p>
-      <p class="like">Like packing a suitcase where <b>only three quarters of it opens</b>: on a Mac, the system keeps about a quarter of memory for everything else. On a PC it is the graphics card's own memory.</p>
-      <figure class="ig">
-        <div class="stack" role="img" aria-label="The model 40.3, notes 2.5 and working space 2.5 make 45.3 GB, against 48 GB usable out of 64.">
-          <i class="w" style="width:62.9%"></i><i class="kv" style="width:3.9%"></i><i class="rt" style="width:3.9%"></i>
-          <span class="line" style="left:75%"></span>
-        </div>
-        <div class="scale"><span>0</span><span>16</span><span>32</span><span>48</span><span>64 GB</span></div>
-        <ul class="legend"><li><i></i> the model, 40.3</li><li><i class="s"></i> notes, 2.5</li><li><i class="g"></i> working space, 2.5</li><li><i class="line"></i> usable, 48</li></ul>
-        <p class="cap">A large model, Llama 3.3 70B, on a 64 GB Mac: 45.3 of 48. It fits, but only just, so the app calls it <span class="chip caution">tight</span>. Comfortably inside is <span class="chip good">fits</span>; past the line is <span class="chip bad">over</span>.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>"Fits" is up to 85% of the budget, "tight" up to 100%. On a Mac the limit can be raised with <code>sudo sysctl iogpu.wired_limit_mb=…</code>, at the cost of memory for everything else. On a graphics card the budget is its memory less about 0.8 GB for the driver.</p>
-      </details>
+      <p class="plain">The model, its notes and some working space must fit in the share of memory the graphics chip may use.</p>
+      <p class="like">The graphics chip, or GPU, is what runs the model. A PC's graphics card has its own memory. A Mac shares one pool, and <b>macOS keeps about a quarter of it for itself</b>, shown hatched below. Everything has to fit in what is left.</p>
+      <div class="ig lab">
+        <div class="readout"><span id="ft-chip"></span><span class="sub" id="ft-sub"></span></div>
+        <div class="stack" id="ft-stack" role="img"><i class="w" id="ft-w"></i><i class="kv" id="ft-kv"></i><i class="rt" id="ft-rt"></i><span class="locked" id="ft-locked"></span><span class="line" id="ft-line"></span></div>
+        <div class="scale" id="ft-scale"></div>
+        <ul class="legend"><li><i></i> the model</li><li><i class="s"></i> notes</li><li><i class="g"></i> working space</li><li><i class="hatch"></i> kept by macOS</li></ul>
+        <div class="ctrls" style="margin-top:1.1rem"><label class="ctl"><span>Model</span><select id="ft-model"><option value="llama32-3b">Llama 3.2 3B, small</option><option value="llama31-8b">Llama 3.1 8B, small</option><option value="gemma3-27b">Gemma 3 27B, medium</option><option value="qwen3-30b">Qwen3 30B-A3B, medium, experts</option><option value="qwen3-32b">Qwen3 32B, medium</option><option value="llama33-70b" selected>Llama 3.3 70B, large</option><option value="gptoss-120b">gpt-oss 120B, large, experts</option><option value="llama31-405b">Llama 3.1 405B, huge</option></select></label><label class="ctl"><span>Machine</span><select id="ft-mach"><option value="m2pro-16">Mac, M2 Pro, 16 GB</option><option value="m4max-36">Mac, M4 Max, 36 GB</option><option value="m4max-64" selected>Mac, M4 Max, 64 GB</option><option value="m4max-128">Mac, M4 Max, 128 GB</option><option value="4090">PC, RTX 4090, 24 GB</option><option value="5090">PC, RTX 5090, 32 GB</option></select></label><div class="ctl"><span>Bits per number</span><div class="seg" role="radiogroup" aria-label="Bits per number"><label><input type="radio" name="ft-bits" value="16"><span>16</span></label><label><input type="radio" name="ft-bits" value="8.5"><span>8</span></label><label><input type="radio" name="ft-bits" value="6.57"><span>6</span></label><label><input type="radio" name="ft-bits" value="5.71"><span>5</span></label><label><input type="radio" name="ft-bits" value="4.9" checked><span>4</span></label><label><input type="radio" name="ft-bits" value="4"><span>3</span></label><label><input type="radio" name="ft-bits" value="2.38"><span>2</span></label></div></div><label class="ctl"><span>Conversation length <output id="ft-ctx-o"></output></span><input type="range" id="ft-ctx" min="0" max="7" value="3" step="1"></label></div>
+        <p class="try"><b>Try:</b> keep Llama 3.3 70B on the 64 GB Mac and slide the conversation up to a short book: it tips from tight to over. Then drop to 3 bits and it comes back.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>"Fits" is up to 85% of the share, "tight" up to 100%. On Macs the share is about three quarters (some smaller Macs allow nearer two thirds), and <code>sudo sysctl iogpu.wired_limit_mb=…</code> raises it until the next restart. A graphics card loses about 0.8 GB to the driver. Working space is 5% of the model plus half a gigabyte.</p></details>
     </div>
   </section>
-
-  <section class="concept" id="prefill-decode">
-    <div class="wrap text">
-      <h2><span class="n">5</span> Why is there a wait before it answers?</h2>
-      <p class="plain">First the model reads your whole question, then it writes the answer one token at a time.</p>
-      <p class="like">Like someone who <b>reads your letter in one go, then replies word by word</b>. A long letter means a long silence before the first word. The two phases depend on different parts of the machine, so a computer can be quick at one and slow at the other.</p>
-      <figure class="ig">
-        <p style="margin:0 0 .4rem;font-size:.9375rem">A medium model, Qwen3 32B</p>
-        <div class="timeline" style="width:100%"><span class="pf" style="flex:0 0 51%">reading, 17 s</span><span class="dc"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
-        <div class="tl-labels"><span style="flex:0 0 51%">silence until the first word</span><span>then writing, 17 s more</span></div>
-        <p style="margin:1.1rem 0 .4rem;font-size:.9375rem">A model built from experts (see 6), Qwen3 30B-A3B</p>
-        <div class="timeline" style="width:17%;min-width:90px"><span class="pf" style="flex:0 0 42%"></span><span class="dc"><span></span><span></span><span></span><span></span><span></span></span></div>
-        <div class="tl-labels"><span>reads in 2.4 s, all done in under 6</span></div>
-        <p class="cap">A question of about three pages (2,000 tokens), an answer of about a paragraph (200), on a Mac with an M2 Max. Same scale; each blue block is ten tokens.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>Reading is prefill and is limited by compute: about 2 operations per active parameter per token. Writing is decode and is limited by memory bandwidth: every token re-reads the active weights and the cache. So a Mac with fast memory writes well but can be slow to start on a long prompt, and a graphics card, with far more compute, starts almost at once. The wait is the time to first token.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="concept alt" id="moe">
-    <div class="wrap text">
-      <h2><span class="n">6</span> What is a mixture of experts?</h2>
-      <p class="plain">Some models are a team of small specialists, and only a few of them work on each word.</p>
-      <p class="like">Like a <b>hospital with 128 specialists where each patient sees 8</b>. You need room for the whole staff, but each visit is quick. These models take as much memory as a big model and run nearly as fast as a small one.</p>
-      <figure class="ig">
-        <div class="experts" role="img" aria-label="128 squares, 8 of them highlighted"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="cap">Qwen3 30B-A3B: 128 experts, 8 at work on each token. The A3B in its name means about 3 billion numbers active out of 30.</p>
-      </figure>
-      <p class="num-line"><b>On the same Mac:</b> a regular 32B model writes 12 tokens a second; this one writes 60.</p>
-      <details class="curious"><summary>For the curious</summary>
-        <p>Memory follows the total parameters, speed the active ones, plus a fixed cost of a few milliseconds a token for routing, which Tokcaliper measured on an M2 Max. That cost is why it is five times faster, not ten. The wheel shows both counts under the name, such as "30.5B · 3.3B active".</p>
-      </details>
-    </div>
-  </section>
-
   <section class="concept" id="offload">
     <div class="wrap text">
-      <h2><span class="n">7</span> What if it does not fit?</h2>
-      <p class="plain">On a PC, the part that does not fit goes to slower memory, and everything slows down.</p>
-      <p class="like">Like working at a desk that is too small, with <b>the rest of your papers in a cabinet down the hall</b>. You can still work, but every trip costs time. A Mac has no cabinet: it falls back on its disk and becomes unusable.</p>
-      <figure class="ig">
+      <h2><span class="n">5</span> What if it does not fit?</h2>
+      <p class="plain">The part that does not fit goes to slower memory, and everything slows down sharply.</p>
+      <p class="like">Like working at a desk that is too small, with <b>the rest of your papers in a cabinet down the hall</b>. You can still work, but every trip costs time. On a PC the cabinet is the computer's ordinary memory. On a Mac, past the graphics chip's share, part of the model runs on the main processor, which is much slower; past all of its memory it swaps to disk and becomes unusable.</p>
+      <div class="ig lab">
         <div class="places">
-          <div class="place fast"><div class="t">The desk</div><div class="s">memory on the graphics card</div><div class="big">1,008 GB/s</div><div class="s">RTX 4090</div></div>
-          <div class="place"><div class="t">The cabinet</div><div class="s">the PC's ordinary memory</div><div class="big">80 GB/s</div><div class="s">twelve times slower</div></div>
+          <div class="place fast"><div class="t">The desk</div><div class="s">the graphics card's memory</div><div class="fill"><i id="sp-desk"></i></div><div class="s" id="sp-desk-t"></div></div>
+          <div class="place slow"><div class="t">The cabinet</div><div class="s">the PC's ordinary memory</div><div class="fill"><i id="sp-cab"></i></div><div class="s" id="sp-cab-t"></div></div>
         </div>
-        <p class="cap">A large model, Llama 3.3 70B, on one RTX 4090: more than half of it in the cabinet. It writes 2.5 tokens a second, and waits about <b>five minutes</b> before the first word of an answer to a three-page question.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>This is offloading. The spilled layers are also processed by the CPU, about a hundred times slower than the card for reading a prompt, which is why the first token suffers most. Fit shows what spills, Speed what it costs.</p>
-      </details>
+        <div class="verdicts" style="margin-top:1rem" id="sp-out"></div>
+        <div class="ctrls" style="margin-top:1.1rem"><label class="ctl"><span>Model</span><select id="sp-model"><option value="llama31-8b">Llama 3.1 8B, small</option><option value="gemma3-27b">Gemma 3 27B, medium</option><option value="qwen3-32b">Qwen3 32B, medium</option><option value="llama33-70b" selected>Llama 3.3 70B, large</option></select></label><label class="ctl"><span>Graphics card</span><select id="sp-card"><option value="3090">PC, RTX 3090, 24 GB</option><option value="4090" selected>PC, RTX 4090, 24 GB</option><option value="5090">PC, RTX 5090, 32 GB</option></select></label><div class="ctl"><span>Bits per number</span><div class="seg" role="radiogroup" aria-label="Bits per number"><label><input type="radio" name="sp-bits" value="16"><span>16</span></label><label><input type="radio" name="sp-bits" value="8.5"><span>8</span></label><label><input type="radio" name="sp-bits" value="6.57"><span>6</span></label><label><input type="radio" name="sp-bits" value="5.71"><span>5</span></label><label><input type="radio" name="sp-bits" value="4.9" checked><span>4</span></label><label><input type="radio" name="sp-bits" value="4"><span>3</span></label><label><input type="radio" name="sp-bits" value="2.38"><span>2</span></label></div></div></div>
+        <p class="try"><b>Try:</b> Llama 3.3 70B on the RTX 4090: five minutes before the first word. Lower the bits: it stays in minutes until almost all of it fits on the desk at 2 bits. A little in the cabinet already costs a lot. Now pick Qwen3 32B: it fits, and answers in seconds.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>This is offloading. The part in ordinary memory is read at about 80 GB/s instead of the card's 900 to 1,800. The wait for the first word is the app's estimate with that part read by the main processor; some software copies it to the card instead, which can be much faster. It has not been measured for this page. The question here is 2,000 tokens, about three pages.</p></details>
     </div>
   </section>
-
+  <section class="concept alt" id="prefill-decode">
+    <div class="wrap text">
+      <h2><span class="n">6</span> Why is there a wait before it answers?</h2>
+      <p class="plain">First the model reads everything you send, then it writes the answer one token at a time.</p>
+      <p class="like">Like someone who <b>reads your letter in one go, then replies word by word</b>. A short chat message is read in a blink; paste in a long document and there is a silence before the first word. Reading leans on the chip's raw computing power, writing on how fast it moves memory, so a machine can be quick at one and slow at the other. Compare two machines on one clock:</p>
+      <div class="ig lab">
+        <div class="tl-row"><div class="tl-name" id="pd-na"></div><div class="bar"><i class="r" id="pd-ra"></i><i class="w" id="pd-wa"></i></div><div class="lbl" id="pd-la"></div></div>
+        <div class="tl-row"><div class="tl-name" id="pd-nb"></div><div class="bar"><i class="r" id="pd-rb"></i><i class="w" id="pd-wb"></i></div><div class="lbl" id="pd-lb"></div></div>
+        <ul class="legend" style="margin-top:0"><li><i class="s"></i> reading what you sent</li><li><i></i> writing the answer</li></ul>
+        <div class="ctrls" style="margin-top:1.1rem"><label class="ctl"><span>Model</span><select id="pd-model"><option value="llama31-8b">Llama 3.1 8B, small</option><option value="gemma3-27b">Gemma 3 27B, medium</option><option value="qwen3-30b">Qwen3 30B-A3B, medium, experts</option><option value="qwen3-32b" selected>Qwen3 32B, medium</option><option value="llama33-70b">Llama 3.3 70B, large</option></select></label><label class="ctl"><span>What you send <output id="pd-q-o"></output></span><input type="range" id="pd-q" min="0" max="100" value="60" step="1"></label><label class="ctl"><span>Machine A</span><select id="pd-mach"><option value="m2pro-16">Mac, M2 Pro, 16 GB</option><option value="m2max-64" selected>Mac, M2 Max, 64 GB</option><option value="m4max-128">Mac, M4 Max, 128 GB</option><option value="4090">PC, RTX 4090, 24 GB</option><option value="5090">PC, RTX 5090, 32 GB</option><option value="spark-128">DGX Spark, 128 GB</option></select></label><label class="ctl"><span>Machine B</span><select id="pd-mach2"><option value="m2pro-16">Mac, M2 Pro, 16 GB</option><option value="m2max-64">Mac, M2 Max, 64 GB</option><option value="m4max-128">Mac, M4 Max, 128 GB</option><option value="4090" selected>PC, RTX 4090, 24 GB</option><option value="5090">PC, RTX 5090, 32 GB</option><option value="spark-128">DGX Spark, 128 GB</option></select></label><label class="ctl"><span>The answer <output id="pd-a-o"></output></span><input type="range" id="pd-a" min="0" max="100" value="40" step="1"></label></div>
+        <p class="try"><b>Try:</b> with a three-page document, the RTX 4090 reads about ten times faster than the M2 Max and writes about three times faster. Now slide what you send down to a chat message: the wait almost vanishes on both. Slide it up to a long report and watch the card run out of room and spill (see <a href="#offload">5</a>).</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>Reading is called prefill and is limited by compute: about 2 operations per active parameter per token. Writing is called decode and is limited by memory bandwidth: every token re-reads the model's active part and the notes. The wait is the time to first token. Shown at 4-bit.</p></details>
+    </div>
+  </section>
+  <section class="concept" id="moe">
+    <div class="wrap text">
+      <h2><span class="n">7</span> What is a mixture of experts?</h2>
+      <p class="plain">Some models are a team of small specialists, and only a few of them work on each token.</p>
+      <p class="like">Like a <b>hospital with 128 specialists where each patient sees 8</b>. You need room for the whole staff, but each visit is quick. So these models take as much memory as a big model and run nearly as fast as a small one. In quality they usually land between the two. The slider is a thought experiment: a real model's number of experts is fixed.</p>
+      <div class="ig lab">
+        <div class="ctrls"><label class="ctl"><span>Experts at work on each token <output id="mo-n-o"></output></span><input type="range" id="mo-n" min="1" max="128" value="8" step="1"></label></div>
+        <div class="experts" id="mo-grid" role="img"></div>
+        <div class="bars" style="margin-top:1.1rem">
+          <span class="k">Memory</span><span class="t"><i class="g" style="width:100%"></i></span><span class="v" id="mo-mem"></span>
+          <span class="k">Read per token</span><span class="t"><i id="mo-read"></i></span><span class="v" id="mo-read-v"></span>
+        </div>
+        <div class="verdicts" style="margin-top:1rem" id="mo-out"></div>
+        <p class="try"><b>Try:</b> slide to 128, every expert on every token: that is a regular 30B model, five to seven times slower, in exactly the same memory. Back at 8 is how Qwen3 30B-A3B really runs.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>Memory follows all the parameters, speed only the active ones, plus a few milliseconds a token for routing between experts on Apple chips, which Tokcaliper measured on an M2 Max. The model is Qwen3 30B-A3B at 4-bit: 128 experts with 8 active, split here into a part every token uses (about 1.5B) and experts of about 0.23B each.</p></details>
+    </div>
+  </section>
   <section class="concept alt" id="fast-enough">
     <div class="wrap text">
       <h2><span class="n">8</span> How fast is fast enough?</h2>
       <p class="plain">It depends on what you do with it.</p>
-      <p class="like">A chat only needs to <b>keep up with your reading</b>. A coding assistant has to be quicker than your typing. An agent that works on its own for many rounds is judged on how long the whole job takes.</p>
-      <figure class="ig">
-        <div class="bars">
-          <span class="k">Chat</span><span class="t"><i style="left:0;width:8.3%;background:var(--bad);opacity:.55"></i><i style="left:8.3%;width:16.7%;background:var(--caution);opacity:.6"></i><i style="left:25%;width:75%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">5 · 15</span>
-          <span class="k">Writing</span><span class="t"><i style="left:0;width:13.3%;background:var(--bad);opacity:.55"></i><i style="left:13.3%;width:20%;background:var(--caution);opacity:.6"></i><i style="left:33.3%;width:66.7%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">8 · 20</span>
-          <span class="k">Agents</span><span class="t"><i style="left:0;width:25%;background:var(--bad);opacity:.55"></i><i style="left:25%;width:41.7%;background:var(--caution);opacity:.6"></i><i style="left:66.7%;width:33.3%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">15 · 40</span>
-          <span class="k">Coding</span><span class="t"><i style="left:0;width:33.3%;background:var(--bad);opacity:.55"></i><i style="left:33.3%;width:50%;background:var(--caution);opacity:.6"></i><i style="left:83.3%;width:16.7%;background:var(--good);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">20 · 50</span>
-          <span class="k">Reasoning</span><span class="t"><i style="left:0;width:41.7%;background:var(--bad);opacity:.55"></i><i style="left:41.7%;width:58.3%;background:var(--caution);opacity:.6"></i><span class="mark" style="left:19.8%"></span></span><span class="v">25 · 60</span>
-          <span></span><span class="scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 tokens/s</span></span><span></span>
-        </div>
-        <ul class="legend"><li><i style="background:var(--bad);opacity:.55"></i> too slow</li><li><i style="background:var(--caution);opacity:.6"></i> usable</li><li><i style="background:var(--good);opacity:.6"></i> good</li><li><i class="line"></i> a medium model on a Mac, 12</li></ul>
-        <p class="cap">The same 12 tokens a second is fine for chat and too slow for coding.</p>
-      </figure>
-      <details class="curious"><summary>For the curious</summary>
-        <p>Each kind of work also has a limit on the wait for the first token, from 1 s for coding to 10 s for long-form writing, and the context it wants, from 8k to 64k tokens. The Usable tab names what holds each one back. The thresholds are a judgement, listed on the <a href="/#workloads">home page</a> and open to argument.</p>
-      </details>
+      <p class="like">A chat has to <b>keep up with your reading</b>, and feels comfortable at about three times reading speed. A coding assistant has to answer before you lose your train of thought. An agent works on its own for many rounds and is judged on how long the whole job takes. A reasoning model thinks silently before answering, so it needs speed you never see.</p>
+      <div class="ig lab">
+        <div class="ctrls"><label class="ctl"><span>Writing speed <output id="fe-tps-o"></output></span><input type="range" id="fe-tps" min="1" max="100" value="12" step="1"></label><label class="ctl"><span>Wait for the first word <output id="fe-ttft-o"></output></span><input type="range" id="fe-ttft" min="0" max="100" value="56" step="1"></label></div>
+        <p style="margin:0 0 .9rem"><button class="btn-small" id="fe-from" type="button">Use machine A from 6</button></p>
+        <div class="verdicts" id="fe-out"></div>
+        <p class="try"><b>Try:</b> start from 12 tokens a second and a 7-second wait, a medium model on a Mac. Chat is usable, coding is not. Find what coding needs to be comfortable: about 50 tokens a second and under a second's wait.</p>
+      </div>
+      <details class="curious"><summary>For the curious</summary><p>Each kind of work has a minimum speed, a good speed and a longest acceptable wait, listed on the <a href="/#workloads">home page</a>. They are a judgement, and open to argument. The app also checks whether the conversation is long enough for the work.</p></details>
     </div>
   </section>
-
   <section class="concept">
     <div class="wrap text">
       <h2>Try it with your own machine</h2>
@@ -224,5 +200,7 @@
   </div>
 </footer>
 
+<script src="/concepts/calc.js?v=2"></script>
+<script src="/concepts/concepts.js?v=3"></script>
 </body>
 </html>

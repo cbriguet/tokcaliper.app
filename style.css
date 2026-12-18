@@ -335,3 +335,62 @@ td .dim { color: var(--text-dim); font-weight: 400; }
 .place .big { font-size: 1.75rem; font-weight: 650; letter-spacing: -.02em; margin: .4rem 0 .1rem; }
 .place.fast { border-color: var(--bar); }
 @media (max-width: 520px) { .sizes .digits { font-size: .9375rem; } .places { grid-template-columns: 1fr; } }
+
+/* ---- concepts: hands-on widgets ---- */
+.lab { padding-top: 1.1rem; }
+.ctrls { display: grid; gap: .9rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1.25rem; }
+.ctl { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.ctl > span { font-size: .8125rem; color: var(--text-dim); display: flex; justify-content: space-between; gap: .5rem; }
+.ctl > span output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctl input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; height: 28px; }
+.ctl select { font: inherit; font-size: .9375rem; padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg label span { display: block; padding: .4rem .7rem; font-size: .875rem; border-right: 1px solid var(--rule); }
+.seg label:last-child span { border-right: 0; }
+.seg input:checked + span { background: var(--accent); color: #fff; }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
+.readout { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; align-items: baseline; margin: 0 0 .9rem; }
+.readout .big { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.readout .big small { font-size: .5em; font-weight: 500; color: var(--text-dim); margin-left: .2em; }
+.readout .sub { color: var(--text-dim); font-size: .9375rem; }
+.try { background: color-mix(in srgb, var(--bar-2) 18%, transparent); border-radius: 10px; padding: .7rem .9rem; font-size: .9375rem; margin: 1rem 0 0; }
+.try b { font-weight: 650; }
+.stream { min-height: 7.5em; font-size: 1.0625rem; line-height: 1.6; background: var(--bg-alt); border-radius: 10px; padding: .8rem 1rem; }
+.stream span { background: color-mix(in srgb, var(--bar-2) 35%, transparent); border-radius: 4px; }
+.stream span:nth-child(even) { background: color-mix(in srgb, var(--bar) 22%, transparent); }
+.btn-small { font: inherit; font-size: .875rem; font-weight: 600; padding: .4rem .85rem; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn-small:hover { background: var(--accent); color: #fff; }
+.fitrow { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.fitrow span { font-size: .8125rem; padding: .3rem .55rem; border-radius: 999px; border: 1px solid var(--rule); }
+.fitrow span.yes { border-color: var(--good); color: var(--good); }
+.fitrow span.no { color: var(--text-dim); text-decoration: line-through; }
+.verdicts { display: grid; gap: .45rem; }
+.verdicts div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem .7rem; border-radius: 8px; background: var(--bg-alt); font-size: .9375rem; }
+.chip.painful { background: var(--caution); } .chip.notViable { background: var(--bad); } .chip.comfortable { background: var(--good); } .chip.usable { background: #2D89CD; }
+.chip.fits { background: var(--good); } .chip.tight { background: var(--caution); } .chip.over { background: var(--bad); }
+.tl-row { margin: .2rem 0 .9rem; }
+.tl-row .bar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; background: var(--bg-alt); }
+.tl-row .bar i { display: block; height: 100%; transition: width .25s; }
+.tl-row .bar .r { background: var(--bar-2); } .tl-row .bar .w { background: var(--bar); }
+.tl-row .lbl { font-size: .8125rem; color: var(--text-dim); margin-top: .3rem; }
+.fill { height: 14px; border-radius: 4px; background: var(--bg-alt); overflow: hidden; margin: .5rem 0 .2rem; }
+.fill i { display: block; height: 100%; background: var(--bar); transition: width .25s; }
+.place.slow .fill i { background: var(--bar-3); }
+@media (prefers-reduced-motion: reduce) { .tl-row .bar i, .fill i { transition: none; } }
+.short-q { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .4rem; }
+.short-q li { margin: 0; font-size: 1.0625rem; }
+.ctl .hint { color: var(--text-dim); font-size: .75rem; }
+.axis { margin: .4rem 0 .2rem; }
+.axis-track { height: 16px; border-radius: 4px; background: var(--bg-alt); position: relative; overflow: hidden; }
+.axis-track i { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 4px; transition: width .25s; }
+.axis-ticks { position: relative; height: 2.2rem; font-size: .75rem; color: var(--text-dim); }
+.axis-ticks span { position: absolute; top: .25rem; transform: translateX(-50%); white-space: nowrap; border-left: 1px solid var(--rule); padding-top: .15rem; }
+.axis-ticks span::before { content: ""; position: absolute; left: -1px; top: -.6rem; height: .55rem; border-left: 1px solid var(--text-dim); }
+.stack .locked { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--text) 18%, transparent) 5px 7px); }
+.legend i.hatch { background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--text) 35%, transparent) 3px 5px); border: 1px solid var(--rule); }
+.stack .over-flag { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: .75rem; font-weight: 700; color: #fff; background: var(--bad); padding: .1rem .4rem; border-radius: 4px; }
+.tl-name { font-size: .875rem; font-weight: 600; margin-bottom: .3rem; }
+.stream span.eye { outline: 2px dashed var(--text); outline-offset: 1px; }
+@media (max-width: 600px) { .lab .ctrls { grid-template-columns: 1fr; } }
