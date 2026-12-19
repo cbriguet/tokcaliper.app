@@ -48,6 +48,9 @@
   .bench .problem { color: #FFC56B; font-size: 14px; } .bench .ok { color: var(--blue); font-size: 14px; }
   .bench .send { margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .bench ol { padding-left: 20px; } .bench li { margin-bottom: 6px; }
+  .bench .tabs { display: flex; gap: 22px; margin: 18px 0 8px; border-bottom: 1px solid var(--line); }
+  .bench .tabs a { color: var(--hint); text-decoration: none; padding: 8px 0; font-weight: 400; }
+  .bench .tabs a.on { color: #fff; border-bottom: 2px solid var(--blue); }
 
   /* Inside the site's page: the site stylesheet sets these for its own pages. */
   body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } .bench { flex: 1; }
@@ -75,6 +78,11 @@
 <main id="main" class="bench" tabindex="-1"><div class="bench-in">
   <h1>Share your speed</h1>
   <p class="hint">Run one command on the computer where Ollama runs, paste what it prints, and your machine's real figures join Tokcaliper's. About two minutes for a mid-size model.</p>
+  <nav class="tabs">
+    <a href="/bench/results/">Results</a>
+    <a href="/bench/rankings/">Rankings</a>
+    <a href="/bench/" class="on" aria-current="page">Share yours</a>
+  </nav>
 
   <h2>1 · What you are running</h2>
   <div class="row">
