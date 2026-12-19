@@ -15,10 +15,17 @@ export const OLLAMA_TAGS = {
 // Models whose replies start with thinking; the flag keeps every run's output comparable.
 export const THINKS = new Set(["qwen3-4b", "qwen3-8b", "qwen3-14b", "qwen3-32b", "qwen3-30b"]);
 
+// The test prompt is built in the shell itself, so nothing is downloaded: a
+// one-line request and 150 identical inventory lines, ~2,700 tokens. Each run
+// starts with a different document number, so Ollama's prompt cache cannot
+// reuse a previous run. tokcaliper_bench.py sends byte-for-byte the same text.
+// Works in zsh (macOS default) and bash.
 export function command(modelID, tag) {
   const t = tag || OLLAMA_TAGS[modelID] || "MODEL";
   const think = THINKS.has(modelID) ? " --think=false" : "";
-  return `for i in 1 2 3; do curl -fsSL https://tokcaliper.app/bench/prompt-$i.txt | ollama run ${t} --verbose${think}; done`;
+  return `for i in 1 2 3; do { echo "Document $i. Read this inventory log and summarise the patterns you see in a few sentences."; ` +
+    `for n in {0..149}; do echo "Item $n: the river stone harbor lantern copper meadow signal winter orchard."; done; } ` +
+    `| ollama run ${t} --verbose${think}; done`;
 }
 
 // A tokcaliper_bench.py upload names things as Ollama and the OS do; find the catalogue ids.
