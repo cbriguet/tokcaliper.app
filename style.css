@@ -81,6 +81,9 @@ section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
   .nav ul { gap: 1rem; font-size: .9rem; }
   .nav li.anchor { display: none; }
 }
+/* Below this the brand, Concepts, Benchmarks and Support no longer fit on one line; Support stays in every footer. */
+@media (max-width: 440px) { .nav li.wide { display: none; } }
+@media (max-width: 360px) { .nav .wrap { gap: 1rem; } .nav ul { gap: .75rem; } }
 
 /* ---- hero: two doors, as on logcaliper.app ---- */
 .hero {
