@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6848414368">
+<title>Share your speed · Tokcaliper</title>
+<meta name="description" content="Run one Ollama command, paste what it prints, and add your machine's real tok/s to Tokcaliper.">
+<link rel="canonical" href="https://tokcaliper.app/bench/">
+<meta name="theme-color" content="#334F71">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=2026121706">
+<!-- Analytics: GoatCounter, cookieless and no personal data. Listed on
+     /privacy/. Set GC_CODE to "GC_CODE" to switch every page off. -->
+<script>
+(function () {
+  var GC_CODE = "tokcaliper";           // https://tokcaliper.goatcounter.com
+  if (GC_CODE === "GC" + "_CODE") return;   // switched off: do nothing
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+  .bench { --canvas: #334F71; --hint: rgba(255,255,255,.72); --line: rgba(255,255,255,.18); --blue: #8FC7F0; --accent: #007AFF; }
+  .bench *, .bench *::before, .bench *::after { box-sizing: border-box; }
+  .bench { background: var(--canvas); color: #fff; font: 300 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  .bench-in { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .bench h1 { font-weight: 300; font-size: 34px; margin: 0 0 4px; }
+  .bench h2 { font-weight: 400; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--hint); margin: 32px 0 8px; }
+  .bench p { margin: 0 0 12px; } .bench .hint { color: var(--hint); font-size: 14px; }
+  .bench a { color: var(--blue); }
+  .bench label { display: block; font-size: 14px; color: var(--hint); margin: 10px 0 4px; }
+  .bench select, .bench input, .bench textarea { width: 100%; font: inherit; font-weight: 400; color: #fff; background: rgba(0,0,0,.18); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  .bench select option { color: #000; }
+  .bench textarea { min-height: 190px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+  .bench .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  .bench .cmd { position: relative; background: rgba(0,0,0,.28); border-radius: 8px; padding: 12px 84px 12px 12px; font: 13px/1.45 ui-monospace, Menlo, monospace; word-break: break-all; }
+  .bench .cmd button { position: absolute; top: 8px; right: 8px; }
+  .bench button { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .bench button:disabled { opacity: .4; cursor: default; }
+  .bench .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 4px; }
+  .bench .fig b { display: block; font-size: 32px; font-weight: 300; } .bench .fig span { color: var(--hint); font-size: 13px; }
+  .bench .problem { color: #FFC56B; font-size: 14px; } .bench .ok { color: var(--blue); font-size: 14px; }
+  .bench .send { margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .bench ol { padding-left: 20px; } .bench li { margin-bottom: 6px; }
+
+  /* Inside the site's page: the site stylesheet sets these for its own pages. */
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } .bench { flex: 1; }
+  .bench h1 { letter-spacing: 0; line-height: 1.2; }
+  .bench h2 { line-height: 1.5; letter-spacing: .08em; }
+  .bench code { font-size: 13px; }
+  .bench :focus-visible { outline-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
+    <ul>
+      <li><a href="/concepts/">Concepts</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li class="anchor"><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="bench" tabindex="-1"><div class="bench-in">
+  <h1>Share your speed</h1>
+  <p class="hint">Run one command on the computer where Ollama runs, paste what it prints, and your machine's real figures join Tokcaliper's. About two minutes for a mid-size model.</p>
+
+  <h2>1 · What you are running</h2>
+  <div class="row">
+    <div><label for="model">Model</label><select id="model"></select></div>
+    <div><label for="quant">Quantization</label><select id="quant"></select></div>
+  </div>
+  <label for="tag">Ollama tag (change it if yours differs, e.g. qwen3:32b-q8_0)</label>
+  <input id="tag" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <div><label for="device">Machine</label><select id="device"></select></div>
+    <div><label for="memory">Memory</label><select id="memory"></select></div>
+  </div>
+
+  <h2>2 · Run this</h2>
+  <ol class="hint">
+    <li>Close other heavy apps. Make sure the model is pulled: <code>ollama pull <span id="pullTag"></span></code></li>
+    <li>Paste this in Terminal. It sends three fixed prompts, one after the other.</li>
+  </ol>
+  <div class="cmd"><span id="cmd"></span><button id="copy" type="button">Copy</button></div>
+
+  <h2>3 · Paste everything it printed</h2>
+  <textarea id="paste" placeholder="…the replies, and after each one:&#10;prompt eval rate:     841.13 tokens/s&#10;eval rate:            66.45 tokens/s" spellcheck="false"></textarea>
+
+  <div id="preview" hidden>
+    <div class="figures">
+      <div class="fig"><b id="decode">–</b><span>decode, tok / sec</span></div>
+      <div class="fig"><b id="prefill">–</b><span>prefill, tok / sec</span></div>
+      <div class="fig"><b id="ttft">–</b><span>first token, sec</span></div>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <div class="send">
+    <input id="nick" placeholder="Nickname (optional, shown with the result)" maxlength="32" style="flex:1; min-width:220px">
+    <button id="send" type="button" disabled>Share result</button>
+  </div>
+  <p id="result" class="hint" style="margin-top:12px"></p>
+
+  <h2>What is sent</h2>
+  <p class="hint">The three figures, prompt sizes and the model, quantization and machine you picked above, plus the optional nickname. Not the replies you pasted (only their stat lines are read), no account, no e-mail. Results are public. Your IP address is used only to limit uploads, and only a salted hash of it is kept. <a href="/privacy/">Privacy</a></p>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Christophe Briguet</span>
+    <ul>
+      <li><a href="/">tokcaliper.app</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="module">
+import { parseOllamaVerbose } from "./parse-ollama-verbose.js";
+import { OLLAMA_TAGS, command } from "./bench-lib.js";
+
+const qs = new URLSearchParams(location.search);
+const API = qs.get("api") || "https://tokcaliper-bench.tokcaliper.workers.dev";
+const $ = id => document.getElementById(id);
+const cat = await (await fetch(qs.get("catalogue") || "/catalogue.json")).json();
+
+const opt = (sel, items, val) => { sel.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); if (val) sel.value = val; };
+opt($("model"), cat.models.filter(m => OLLAMA_TAGS[m.id]).map(m => [m.id, m.name]), qs.get("model") || "qwen3-30b");
+opt($("quant"), cat.quantizations.filter(q => !q.id.startsWith("mlx")).map(q => [q.id, q.label]), qs.get("quant") || "q4_k_m");
+opt($("device"), cat.devices.map(d => [d.id, d.name]), qs.get("device") || "m2max");
+function memories() {
+  const d = cat.devices.find(d => d.id === $("device").value);
+  opt($("memory"), d.memory.map(m => [m.gb, `${m.gb} GB`]), qs.get("mem"));
+}
+memories();
+$("tag").value = OLLAMA_TAGS[$("model").value];
+
+function refresh() {
+  const tag = $("tag").value.trim() || OLLAMA_TAGS[$("model").value];
+  $("cmd").textContent = command($("model").value, tag);
+  $("pullTag").textContent = tag;
+  const text = $("paste").value;
+  $("preview").hidden = !text.trim();
+  if (!text.trim()) { $("send").disabled = true; return; }
+  const r = parseOllamaVerbose(text);
+  $("decode").textContent = r.decodeTPS ?? "–";
+  $("prefill").textContent = r.prefillTPS != null ? Math.round(r.prefillTPS) : "–";
+  $("ttft").textContent = r.ttftSeconds ?? "–";
+  const st = $("status");
+  if (r.problems.length) { st.className = "problem"; st.textContent = r.problems.join(". ") + "."; }
+  else { st.className = "ok"; st.textContent = `Read ${r.runs} runs of ~${r.promptTokens} prompt tokens. Medians shown.`; }
+  $("send").disabled = r.problems.length > 0;
+}
+$("model").onchange = () => { $("tag").value = OLLAMA_TAGS[$("model").value]; refresh(); };
+$("device").onchange = () => { memories(); refresh(); };
+for (const id of ["quant", "memory", "tag", "paste"]) $(id).oninput = refresh;
+$("copy").onclick = async () => { await navigator.clipboard.writeText($("cmd").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy", 1500); };
+refresh();
+
+$("send").onclick = async () => {
+  $("send").disabled = true;
+  $("result").textContent = "Sending…";
+  // Only the stat lines go up; the replies stay on this page.
+  const statsOnly = $("paste").value.split(/\r?\n/).filter(l => /^\s*(total duration|load duration|prompt eval|eval )/i.test(l)).join("\n");
+  try {
+    const res = await fetch(`${API}/v1/results`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "paste", paste: statsOnly, model: $("model").value, quant: $("quant").value,
+        device: $("device").value, memoryGB: +$("memory").value, tag: $("tag").value.trim(), nickname: $("nick").value.trim(),
+      }),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || res.statusText);
+    $("result").innerHTML = out.status === "flagged"
+      ? `Thanks. Saved, but it looks unusual (${out.note}), so it waits for a look before it counts. <a href="${out.url}">${out.url}</a>`
+      : `Thanks, it's in. Share it: <a href="${out.url}">${out.url}</a>`;
+  } catch (e) {
+    $("result").textContent = `Not sent: ${e.message}`;
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>

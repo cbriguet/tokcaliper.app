@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updated": "2026-12-13",
+  "contextSteps": [1024, 2048, 4096, 8192, 16384, 32768, 65536, 98304, 131072],
+  "quantizations": [
+    {"id": "f16", "label": "F16", "bitsPerWeight": 16},
+    {"id": "q8_0", "label": "Q8_0", "bitsPerWeight": 8.5},
+    {"id": "q6_k", "label": "Q6_K", "bitsPerWeight": 6.57},
+    {"id": "q5_k_m", "label": "Q5_K_M", "bitsPerWeight": 5.71},
+    {"id": "q4_k_m", "label": "Q4_K_M", "bitsPerWeight": 4.9},
+    {"id": "q4_0", "label": "Q4_0", "bitsPerWeight": 4.64},
+    {"id": "q3_k_m", "label": "Q3_K_M", "bitsPerWeight": 4},
+    {"id": "iq2_xxs", "label": "IQ2_XXS", "bitsPerWeight": 2.38},
+    {"id": "mlx8", "label": "MLX 8-bit", "bitsPerWeight": 8.5},
+    {"id": "mlx4", "label": "MLX 4-bit", "bitsPerWeight": 4.5}
+  ],
+  "kvPrecisions": [
+    {"id": "f16", "label": "F16", "bytesPerValue": 2},
+    {"id": "q8_0", "label": "Q8_0", "bytesPerValue": 1.0625},
+    {"id": "q5_1", "label": "Q5_1", "bytesPerValue": 0.75},
+    {"id": "q4_0", "label": "Q4_0", "bytesPerValue": 0.5625}
+  ],
+  "families": [
+    {"id": "llama", "name": "Llama", "maker": "Meta", "monogram": "L"},
+    {"id": "qwen", "name": "Qwen", "maker": "Alibaba", "monogram": "Q"},
+    {"id": "gemma", "name": "Gemma", "maker": "Google", "monogram": "G"},
+    {"id": "mistral", "name": "Mistral", "maker": "Mistral AI", "monogram": "M"},
+    {"id": "gpt-oss", "name": "gpt-oss", "maker": "OpenAI", "monogram": "O"}
+  ],
+  "models": [
+    {"id": "qwen3-4b", "name": "Qwen3 4B", "family": "qwen", "group": "Small (≤8B)", "totalParams": 4.02, "activeParams": 4.02, "layers": 36, "kvHeads": 8, "headDim": 128, "isCommon": false},
+    {"id": "llama32-3b", "name": "Llama 3.2 3B", "family": "llama", "group": "Small (≤8B)", "totalParams": 3.21, "activeParams": 3.21, "layers": 28, "kvHeads": 8, "headDim": 128, "isCommon": false},
+    {"id": "gemma3-4b", "name": "Gemma 3 4B", "family": "gemma", "group": "Small (≤8B)", "totalParams": 4.3, "activeParams": 4.3, "layers": 34, "kvHeads": 4, "headDim": 256, "globalLayers": 5, "swaWindow": 1024, "isCommon": false},
+    {"id": "llama31-8b", "name": "Llama 3.1 8B", "family": "llama", "group": "Small (≤8B)", "totalParams": 8.03, "activeParams": 8.03, "layers": 32, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "qwen3-8b", "name": "Qwen3 8B", "family": "qwen", "group": "Small (≤8B)", "totalParams": 8.19, "activeParams": 8.19, "layers": 36, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "mistral-7b", "name": "Mistral 7B v0.3", "family": "mistral", "group": "Small (≤8B)", "totalParams": 7.25, "activeParams": 7.25, "layers": 32, "kvHeads": 8, "headDim": 128, "isCommon": false},
+    {"id": "qwen3-14b", "name": "Qwen3 14B", "family": "qwen", "group": "Mid (12–34B)", "totalParams": 14.8, "activeParams": 14.8, "layers": 40, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "gemma3-12b", "name": "Gemma 3 12B", "family": "gemma", "group": "Mid (12–34B)", "totalParams": 12.2, "activeParams": 12.2, "layers": 48, "kvHeads": 8, "headDim": 256, "globalLayers": 8, "swaWindow": 1024, "isCommon": true},
+    {"id": "mistral-24b", "name": "Mistral Small 24B", "family": "mistral", "group": "Mid (12–34B)", "totalParams": 23.6, "activeParams": 23.6, "layers": 40, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "gemma3-27b", "name": "Gemma 3 27B", "family": "gemma", "group": "Mid (12–34B)", "totalParams": 27.4, "activeParams": 27.4, "layers": 62, "kvHeads": 16, "headDim": 128, "globalLayers": 10, "swaWindow": 1024, "isCommon": true},
+    {"id": "qwen3-32b", "name": "Qwen3 32B", "family": "qwen", "group": "Mid (12–34B)", "totalParams": 32.8, "activeParams": 32.8, "layers": 64, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "gptoss-20b", "name": "gpt-oss 20B", "family": "gpt-oss", "group": "MoE", "totalParams": 20.9, "activeParams": 3.61, "layers": 24, "kvHeads": 8, "headDim": 64, "globalLayers": 12, "swaWindow": 128, "maxBitsPerWeight": 5.3, "isCommon": true},
+    {"id": "qwen3-30b", "name": "Qwen3 30B-A3B", "family": "qwen", "group": "MoE", "totalParams": 30.5, "activeParams": 3.34, "layers": 48, "kvHeads": 4, "headDim": 128, "isCommon": true},
+    {"id": "mixtral-8x7", "name": "Mixtral 8x7B", "family": "mistral", "group": "MoE", "totalParams": 46.7, "activeParams": 12.9, "layers": 32, "kvHeads": 8, "headDim": 128, "isCommon": false},
+    {"id": "gptoss-120b", "name": "gpt-oss 120B", "family": "gpt-oss", "group": "MoE", "totalParams": 116.8, "activeParams": 5.13, "layers": 36, "kvHeads": 8, "headDim": 64, "globalLayers": 18, "swaWindow": 128, "maxBitsPerWeight": 4.5, "isCommon": true},
+    {"id": "llama33-70b", "name": "Llama 3.3 70B", "family": "llama", "group": "Large (70B+)", "totalParams": 70.6, "activeParams": 70.6, "layers": 80, "kvHeads": 8, "headDim": 128, "isCommon": true},
+    {"id": "qwen25-72b", "name": "Qwen2.5 72B", "family": "qwen", "group": "Large (70B+)", "totalParams": 72.7, "activeParams": 72.7, "layers": 80, "kvHeads": 8, "headDim": 128, "isCommon": false},
+    {"id": "llama31-405b", "name": "Llama 3.1 405B", "family": "llama", "group": "Large (70B+)", "totalParams": 406, "activeParams": 406, "layers": 126, "kvHeads": 8, "headDim": 128, "isCommon": false}
+  ],
+  "devices": [
+    {"id": "m1max", "name": "M1 Max", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 400, "tflops": 21, "mfu": 0.28, "memory": [{"gb": 32, "priceUSD": 1299}, {"gb": 64}]},
+    {"id": "m1ultra", "name": "M1 Ultra", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 800, "tflops": 42, "mfu": 0.28, "memory": [{"gb": 64, "priceUSD": 2919}, {"gb": 128}]},
+    {"id": "m2pro", "name": "M2 Pro", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 200, "tflops": 14, "mfu": 0.28, "memory": [{"gb": 16}, {"gb": 32}]},
+    {"id": "m2max", "name": "M2 Max", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 400, "tflops": 27, "mfu": 0.28, "memory": [{"gb": 32, "priceUSD": 1569}, {"gb": 64}, {"gb": 96}]},
+    {"id": "m2ultra", "name": "M2 Ultra", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 800, "tflops": 54, "mfu": 0.28, "memory": [{"gb": 64, "priceUSD": 3499}, {"gb": 128}, {"gb": 192}]},
+    {"id": "m3max", "name": "M3 Max", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 400, "tflops": 28, "mfu": 0.28, "memory": [{"gb": 36, "bandwidthGBps": 300}, {"gb": 64}, {"gb": 128}]},
+    {"id": "m3ultra", "name": "M3 Ultra", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 819, "tflops": 57, "mfu": 0.28, "memory": [{"gb": 96, "priceUSD": 4169}, {"gb": 256}, {"gb": 512}]},
+    {"id": "m4pro", "name": "M4 Pro", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 273, "tflops": 17, "mfu": 0.28, "memory": [{"gb": 24}, {"gb": 48}, {"gb": 64}]},
+    {"id": "m4max", "name": "M4 Max", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 546, "tflops": 34, "mfu": 0.28, "memory": [{"gb": 36, "priceUSD": 1889, "bandwidthGBps": 410}, {"gb": 48}, {"gb": 64}, {"gb": 128}]},
+    {"id": "m5max", "name": "M5 Max", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 614, "tflops": 44, "mfu": 0.28, "memory": [{"gb": 36, "priceUSD": 2499, "bandwidthGBps": 460}, {"gb": 48, "priceUSD": 3099}, {"gb": 64}, {"gb": 128, "priceUSD": 5399}]},
+    {"id": "m5ultra", "name": "M5 Ultra", "vendor": "Apple", "isUnified": true, "bandwidthGBps": 1228, "tflops": 88, "mfu": 0.28, "memory": [{"gb": 96, "priceUSD": 5499}, {"gb": 256, "priceUSD": 10799}, {"gb": 512, "priceUSD": 22299}]},
+    {"id": "3090", "name": "RTX 3090", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 936, "tflops": 71, "mfu": 0.45, "memory": [{"gb": 24, "priceUSD": 1925}]},
+    {"id": "3090x2", "name": "2× RTX 3090", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 936, "tflops": 142, "mfu": 0.4, "memory": [{"gb": 48, "priceUSD": 3850}]},
+    {"id": "4090", "name": "RTX 4090", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 1008, "tflops": 165, "mfu": 0.45, "memory": [{"gb": 24, "priceUSD": 3700}]},
+    {"id": "5090", "name": "RTX 5090", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 1792, "tflops": 210, "mfu": 0.45, "memory": [{"gb": 32, "priceUSD": 6499}]},
+    {"id": "5090x2", "name": "2× RTX 5090", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 1792, "tflops": 420, "mfu": 0.4, "memory": [{"gb": 64, "priceUSD": 12998}]},
+    {"id": "a100", "name": "A100 80GB", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 2039, "tflops": 312, "mfu": 0.5, "memory": [{"gb": 80}]},
+    {"id": "h100", "name": "H100 80GB SXM", "vendor": "NVIDIA", "isUnified": false, "bandwidthGBps": 3350, "tflops": 990, "mfu": 0.5, "memory": [{"gb": 80}]},
+    {"id": "spark", "name": "DGX Spark", "vendor": "Other", "isUnified": true, "bandwidthGBps": 273, "tflops": 125, "mfu": 0.35, "memory": [{"gb": 64, "priceUSD": 4999}, {"gb": 128, "priceUSD": 6950}]},
+    {"id": "strix", "name": "Ryzen AI Max+ 395", "vendor": "Other", "isUnified": true, "bandwidthGBps": 256, "tflops": 50, "mfu": 0.25, "memory": [{"gb": 64, "priceUSD": 2200}, {"gb": 128, "priceUSD": 3500}]}
+  ],
+  "measurements": [
+    {"model": "qwen3-30b", "quantization": "q4_k_m", "device": "m2max", "memoryGB": 64, "decodeTPS": 66.4, "prefillTPS": 841, "runtime": "Ollama 0.32.14", "date": "2026-12-15", "source": "docs/measurements/2026-12-15-m2max"},
+    {"model": "qwen3-32b", "quantization": "q4_k_m", "device": "m2max", "memoryGB": 64, "decodeTPS": 12.6, "prefillTPS": 110.4, "runtime": "Ollama 0.32.14", "date": "2026-12-15", "source": "docs/measurements/2026-12-15-m2max"},
+    {"model": "llama31-8b", "quantization": "q4_k_m", "device": "m2max", "memoryGB": 64, "decodeTPS": 50.8, "prefillTPS": 489.8, "runtime": "Ollama 0.32.14", "date": "2026-12-17", "source": "docs/measurements/2026-12-17-m2max-llama"}
+  ],
+  "workloads": [
+    {"id": "chat", "name": "Chat", "floorTPS": 5, "goodTPS": 15, "ttftBudget": 3, "contextNeeded": 8192, "promptTokens": 800, "note": "Past reading speed, it feels live"},
+    {"id": "code", "name": "Coding assist", "floorTPS": 20, "goodTPS": 50, "ttftBudget": 1, "contextNeeded": 32768, "promptTokens": 4000, "note": "A late suggestion is a useless one"},
+    {"id": "longform", "name": "Long-form", "floorTPS": 8, "goodTPS": 20, "ttftBudget": 10, "contextNeeded": 16384, "promptTokens": 1500, "note": "Throughput matters, latency does not"},
+    {"id": "agent", "name": "Agentic loop", "floorTPS": 15, "goodTPS": 40, "ttftBudget": 5, "contextNeeded": 65536, "promptTokens": 1200, "note": "Judged on wall clock, not tok/sec"},
+    {"id": "reasoning", "name": "Reasoning", "floorTPS": 25, "goodTPS": 60, "ttftBudget": 5, "contextNeeded": 32768, "promptTokens": 1500, "note": "You wait through the thinking tokens"}
+  ]
+}

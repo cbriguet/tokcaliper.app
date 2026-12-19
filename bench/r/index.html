@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6848414368">
+<title>Benchmark result · Tokcaliper</title>
+<meta name="theme-color" content="#334F71">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=2026121706">
+<!-- Analytics: GoatCounter, cookieless and no personal data. Listed on
+     /privacy/. Set GC_CODE to "GC_CODE" to switch every page off. -->
+<script>
+(function () {
+  var GC_CODE = "tokcaliper";           // https://tokcaliper.goatcounter.com
+  if (GC_CODE === "GC" + "_CODE") return;   // switched off: do nothing
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+  .bench { --canvas: #334F71; --hint: rgba(255,255,255,.72); --blue: #8FC7F0; }
+  .bench { background: var(--canvas); color: #fff; font: 300 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  .bench-in { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .bench h1 { font-weight: 300; font-size: 30px; margin: 0 0 4px; }
+  .bench .hint { color: var(--hint); font-size: 14px; } .bench a { color: var(--blue); }
+  .bench .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+  .bench .fig b { display: block; font-size: 44px; font-weight: 300; } .bench .fig span { color: var(--hint); font-size: 13px; }
+
+  /* Inside the site's page: the site stylesheet sets these for its own pages. */
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } .bench { flex: 1; }
+  .bench h1 { letter-spacing: 0; line-height: 1.2; }
+  .bench h2 { line-height: 1.5; letter-spacing: .08em; }
+  .bench code { font-size: 13px; }
+  .bench :focus-visible { outline-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
+    <ul>
+      <li><a href="/concepts/">Concepts</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li class="anchor"><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="bench" tabindex="-1"><div class="bench-in">
+  <h1 id="title">Benchmark result</h1>
+  <p class="hint" id="sub"></p>
+  <div class="figures">
+    <div class="fig"><b id="decode">–</b><span>decode, tok / sec</span></div>
+    <div class="fig"><b id="prefill">–</b><span>prefill, tok / sec</span></div>
+    <div class="fig"><b id="ttft">–</b><span>first token, sec</span></div>
+  </div>
+  <p class="hint">Medians of three runs of Tokcaliper's standard workload: a ~2,700-token prompt, temperature 0. <a href="/bench/">Measure yours</a> · <a href="/">Tokcaliper</a></p>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Christophe Briguet</span>
+    <ul>
+      <li><a href="/">tokcaliper.app</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://logcaliper.app/">Logcaliper</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="module">
+const qs = new URLSearchParams(location.search);
+const API = qs.get("api") || "https://tokcaliper-bench.tokcaliper.workers.dev";
+const id = qs.get("id");
+const $ = i => document.getElementById(i);
+try {
+  const res = await fetch(`${API}/v1/results/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error();
+  const r = await res.json();
+  const machine = [r.gpu || r.chip, r.memory_gb && `${r.memory_gb} GB`].filter(Boolean).join(", ");
+  $("title").textContent = `${r.model_tag} on ${machine}`;
+  document.title = `${r.model_tag} on ${machine} · Tokcaliper`;
+  $("sub").textContent = [r.quantization?.toUpperCase(), r.runtime + (r.runtime_ver ? " " + r.runtime_ver : ""),
+    r.os && `${r.os} ${r.os_ver || ""}`, r.created_at.slice(0, 10), r.nickname && `by ${r.nickname}`,
+    r.origin === "paste" ? "pasted" : null, r.status === "flagged" ? "waiting for review" : null].filter(Boolean).join(" · ");
+  $("decode").textContent = r.decode_tps.toFixed(r.decode_tps < 100 ? 1 : 0);
+  $("prefill").textContent = Math.round(r.prefill_tps);
+  $("ttft").textContent = r.ttft_s?.toFixed(1) ?? "–";
+} catch {
+  $("title").textContent = "No such result";
+}
+</script>
+</body>
+</html>
