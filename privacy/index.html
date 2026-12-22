@@ -50,15 +50,15 @@
 
 <main id="main" class="page" tabindex="-1">
   <div class="wrap text">
-    <p class="count">Privacy · 18 December 2026</p>
+    <p class="count">Privacy · 22 December 2026</p>
     <h1>Anonymous counts, nothing about you</h1>
-    <p class="lede">This covers the Tokcaliper app for iPhone and this website. From version 1.0.1 the app counts how it is used, and the website counts visits, so that I can tell what to improve. Here is all of it.</p>
+    <p class="lede">This covers the Tokcaliper app for iPhone and this website. From version 1.1 the app counts how it is used, and the website counts visits, so that I can tell what to improve. Here is all of it.</p>
 
     <div class="short">
       <ul>
-        <li>From version 1.0.1 the app sends usage events to Amplitude: which tab, which model and machine, which screen. Every one is listed below with everything it carries. Version 1.0 sends nothing.</li>
+        <li>From version 1.1 the app sends usage events to Amplitude: which screen is opened, which model and machine, and the estimate they get. Every one is listed below with everything it carries. Version 1.0 sends nothing.</li>
         <li>Nothing you type is sent, and no name, no email, no contacts, no location, no advertising identifier.</li>
-        <li>No advertising, no tracking, no account, no sign-in. Nothing is sold or shared, and nothing is joined with data from other apps or sites. The App Store label says <i>Data Not Linked to You</i>.</li>
+        <li>No advertising, no tracking, no account, no sign-in. Nothing is sold or shared, and nothing is joined with data from other apps or sites. From version 1.1 the App Store label says <i>Data Not Linked to You</i>.</li>
         <li>The website counts visits with GoatCounter, without cookies.</li>
         <li>A benchmark is uploaded only when you press Share or say yes in the script. It carries speed figures and your machine's description, never your prompts, replies or host name, and it is public.</li>
         <li>What the app remembers stays on your device and is read only by the app.</li>
@@ -66,12 +66,12 @@
     </div>
 
     <h2>The app</h2>
-    <p>Tokcaliper does its arithmetic on your device from data that ships inside it. From version 1.0.1 it also uses the Amplitude analytics SDK to count how it is used. Every event it sends is here, with the properties attached to it. A debug build, the kind that runs from Xcode, sends none of them.</p>
+    <p>Tokcaliper does its arithmetic on your device from data that ships inside it. From version 1.1 it also uses the Amplitude analytics SDK to count how it is used. Every usage event it sends is here, with the properties attached to it. A debug build, the kind that runs from Xcode, sends none of them.</p>
 
     <h3>The events</h3>
     <ul>
-      <li><b>App opened</b>, each time the app comes to the screen: the app version and the selection on the wheel (below).</li>
-      <li><b>Estimate</b>, when the wheel has rested on a new selection for three seconds: the selection, whether it fits (fits, tight or over) and the estimated speed in tokens a second.</li>
+      <li><b>App opened</b>, each time the app comes to the screen: the app version and the selection (below).</li>
+      <li><b>Estimate</b>, when a new selection has rested for three seconds: the selection, whether it fits (fits, tight or over) and the estimated speed in tokens a second.</li>
       <li><b>Screen opened</b>: speed, good for, machines, breakdown, per token, agent run, about, or the picker.</li>
       <li><b>Search opened</b>: that the model search was opened. What you type in it is never sent.</li>
       <li><b>Model picked</b>: the model chosen from the search, by its catalogue id.</li>
@@ -79,10 +79,13 @@
       <li><b>About link</b>: which row on About that leaves the app was tapped (a missing model, Logcaliper, rate, the website, privacy).</li>
       <li><b>Session start</b> and <b>session end</b>, Amplitude's own, with nothing added.</li>
     </ul>
-    <p>The selection is the catalogue ids of the model, the quantization, the machine and the KV-cache precision, with the memory size and context length as the wheel offers them. All of them come from the list built into the app; none is free text.</p>
+    <p>The selection is the catalogue ids of the model, the quantization, the machine and the KV-cache precision, with the memory size and context length as the sliders offer them. All of them come from the list built into the app; none is free text.</p>
 
     <h3>What comes with every event</h3>
-    <p>A random identifier the SDK makes when the app is first opened, which is not Apple's identifier for vendor and not the advertising identifier, and is gone when you delete the app. With it: the app version, the OS name and version, the device model and maker, the platform, the language, the SDK's own name and version, a session id, a timestamp and a per-event id. The app asks Amplitude not to store the address the request comes from, the carrier, the city or the region; Amplitude still derives a country from the address. Events are queued on the device and go to Amplitude's servers in the United States in batches: every thirty seconds or thirty events while the app is open, once more as it goes to the background, and anything still queued the next time it opens. Amplitude keeps them under <a href="https://amplitude.com/privacy">its own terms</a>.</p>
+    <p>A random identifier the SDK makes when the app is first opened, which is not Apple's identifier for vendor and not the advertising identifier, and is gone when you delete the app. With it: the app version, the OS name and version, the device model and maker, the platform, the language and the region set on the device, the SDK's own name and version, a session id, a timestamp and a per-event id. The app asks Amplitude not to store the address the request comes from, the carrier, the city or the region within a country. Events are queued on the device and go to Amplitude's servers in the United States in batches: every thirty seconds or thirty events while the app is open, once more as it goes to the background, and anything still queued the next time it opens. Amplitude keeps them under <a href="https://amplitude.com/privacy">its own terms</a>.</p>
+
+    <h3>What the SDK does for itself</h3>
+    <p>When the app opens, and at most every fifteen minutes, the SDK asks Amplitude for its settings. That request carries the app's key, not the random identifier. Those settings also tell the SDK to report on its own health from a small sample of sessions, 2% when I looked on 22 December 2026: counts of its own work and errors, the app version, the device model and maker, the OS version and, if the app crashed, a crash report. None of that is a usage event.</p>
 
     <h3>What I keep</h3>
     <p>A small script pulls daily totals out of Amplitude onto a private dashboard: how many events of each kind on each day, how many active devices, and how many devices per country per day. No individual event is copied, and the dashboard has no way to see one. The same dashboard reads what Apple reports about the listing: views, downloads and updates by country and device, which is Apple's data under Apple's policy, with nothing in it that names a person.</p>
@@ -91,7 +94,7 @@
     <p>The About screen has five rows that open something outside the app, and only when you tap them. "A model that is missing" opens Mail with a message to me and the app's version filled in; nothing is sent until you send it. "Rate Tokcaliper" opens the app's review page on the App Store. "tokcaliper.app" and "Privacy Policy" open these pages in Safari. "Logcaliper" opens Logcaliper's App Store page; that link carries a campaign tag, <code>ct=tokcaliper-about</code>, so Apple's report can count how many people it brought. The tag says nothing about you, and what Apple does with it is under Apple's policy.</p>
 
     <h3>What stays on your device</h3>
-    <p>The app keeps two things in its own settings storage on the device: the model, quantization and machine last on the wheel, with the memory size, context length and KV-cache precision, so it opens where you left it; and the models you have pinned with a star. The analytics SDK keeps its random identifier and any events not yet sent. They are included in your device's own backups like any app's settings, are not synced by the app, and are removed when you delete it.</p>
+    <p>The app keeps two things in its own settings storage on the device: the model, quantization and machine last selected, with the memory size, context length and KV-cache precision, so it opens where you left it; and the models you have pinned with a star. The analytics SDK keeps its random identifier, its settings and anything not yet sent. All of it is included in your device's own backups like any app's settings, is not synced by the app, and is removed when you delete it.</p>
 
     <h3>Apple</h3>
     <p>Apple distributes the app and reports to its developer what it reports for every app: downloads, updates, and crash reports from people who have chosen to share them with developers. That is Apple's data, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>, and none of it names a person.</p>
@@ -110,7 +113,8 @@
     <p>Nothing kept names you, unless a nickname on a shared benchmark does, so there is nothing to look up, export or delete per person. Deleting the app removes its identifier and anything it has not sent. Questions, or anything on this page that does not match what you see on the wire: <a href="https://x.com/cbriguet" rel="me">@cbriguet</a> on X.</p>
 
     <h2>Changes</h2>
-    <p><b>18 December 2026.</b> Usage events in the app from version 1.0.1, sent to Amplitude, and visit counts on the website with GoatCounter. Benchmarks you choose to share, from Share your speed or the script.</p>
+    <p><b>22 December 2026.</b> The app's usage events start with version 1.1, not 1.0.1, which was never released. The summary says which screen is opened, since 1.1 has no tabs. Two things the page had left out are in it: the region set on the device, which the app sends, and the requests the Amplitude SDK makes for itself.</p>
+    <p><b>18 December 2026.</b> Usage events in the app from its next version, sent to Amplitude, and visit counts on the website with GoatCounter. Benchmarks you choose to share, from Share your speed or the script.</p>
     <p><b>17 December 2026.</b> The App Store badge and Safari's app banner on the website, now that the app is out.</p>
     <p><b>16 December 2026.</b> iPhone only for 1.0, and the links on the app's About screen.</p>
     <p><b>15 December 2026.</b> First version, for version 1.0 of the app.</p>
