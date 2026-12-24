@@ -60,7 +60,7 @@
       "softwareVersion": "1.0",
       "downloadUrl": "https://apps.apple.com/us/app/tokcaliper/id6848414368",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-24",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@id": "https://tokcaliper.app/#author" }
     }
@@ -89,7 +89,7 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/images/brand/favicon-64.png" alt="" width="26" height="26">Tokcaliper</a>
     <ul>
-      <li class="anchor"><a href="#tabs">The app</a></li>
+      <li class="anchor"><a href="#app">The app</a></li>
       <li class="anchor"><a href="#trust">Accuracy</a></li>
       <li><a href="/concepts/">Concepts</a></li>
       <li><a href="/bench/results/">Benchmarks</a></li>
@@ -105,17 +105,18 @@
 <header class="hero">
   <div class="wrap">
     <h1><span class="l">Pick a model and a machine,</span> <span class="l">then see if it runs well.</span></h1>
-    <p class="lede">Will it fit, how fast will it be, and is that fast enough for what you want to do? One wheel, four answers.</p>
+    <p class="lede">Will it fit, how fast will it be, and is that fast enough for what you want to do? One screen, one answer.</p>
     <p class="who">For people who already run models with llama.cpp, Ollama or MLX, or are pricing a machine to do it. New to the terms? <a href="/concepts/">How it works, in eight experiments</a>.</p>
 
     <div class="doors one">
       <article class="door" aria-labelledby="door-app">
-        <h2 id="door-app">For example: Llama 3.3 70B on a 64 GB M4 Max</h2>
+        <h2 id="door-app">For example: Qwen3 30B-A3B on a 64 GB M2 Max</h2>
         <dl class="answer">
-          <div><dt>Fit</dt><dd><span class="chip caution">tight</span> 45.3 of the 48 GiB the GPU may use</dd></div>
-          <div><dt>Speed</dt><dd>about 8 tokens a second, after a 12 s wait on a chat prompt</dd></div>
-          <div><dt>Usable</dt><dd>chat, slowly; coding or an agent loop, no</dd></div>
-          <div><dt>Better</dt><dd>an M5 Ultra with 96 GB, 18 tokens a second, $5,499</dd></div>
+          <div><dt>Verdict</dt><dd><span class="chip good">runs well</span> faster than you can read, with memory to spare</dd></div>
+          <div><dt>Memory</dt><dd>19.5 of the 48 GiB the GPU may use</dd></div>
+          <div><dt>Speed</dt><dd>about 60 tokens a second</dd></div>
+          <div><dt>Good for</dt><dd>4 of 5 uses; coding waits 4.7 s for its first token</dd></div>
+          <div><dt>Faster</dt><dd>an M5 Ultra with 96 GB, 107 tokens a second, $5,499</dd></div>
         </dl>
         <div class="cta">
           <a class="badge" href="https://apps.apple.com/us/app/tokcaliper/id6848414368?pt=406082&amp;ct=site-hero&amp;mt=8" data-goatcounter-click="appstore-from-hero">
@@ -123,15 +124,15 @@
           </a>
         </div>
         <!-- Free, no purchases, no ads: Christophe, 2026-12-16. -->
-        <p class="meta">On iPhone, iOS 18 or later. Free, no account, nothing collected.</p>
+        <p class="meta">On iPhone, iOS 18 or later. Free, no account, no ads. <a href="/privacy/">Privacy</a>.</p>
         <figure class="shot">
           <div class="stage">
             <picture>
-              <source srcset="/images/app/fit.webp" type="image/webp">
-              <img src="/images/app/fit.png" width="414" height="900" alt="Tokcaliper's Fit tab on iPhone: Llama 3.3 70B at Q4_K_M on an M4 Max with 64 GB needs 45.3 GiB with 8,192 tokens of context, a tight fit with 2.71 GiB spare of the 48.0 the GPU may use. Below, the three-column wheel of model, quantization and machine." fetchpriority="high">
+              <source srcset="/images/app/runs-well.webp" type="image/webp">
+              <img src="/images/app/runs-well.png" width="414" height="900" alt="Tokcaliper's main screen on iPhone: Runs well, faster than you can read, with memory to spare. A caliper closes on 19.5 GiB of the 48 usable. Speed 60 tokens a second, good for 4 of 5 uses. Below, Qwen3 30B-A3B at Q4_K_M with 8K of context, on an M2 Max with 64 GB, with a drawing of the machine." fetchpriority="high">
             </picture>
           </div>
-          <figcaption>The same example on the Fit tab. The wheel is the whole input.</figcaption>
+          <figcaption>The same example in the app. Screens from version 1.2, coming to the App Store.</figcaption>
         </figure>
       </article>
     </div>
@@ -148,39 +149,40 @@
   </div>
 </section>
 
-<section id="tabs">
+<section id="app">
   <div class="wrap">
     <p class="label">The app</p>
-    <h2>Four tabs, four questions</h2>
-    <p class="lede">Each answer fits on one screen, and a link beside it opens the arithmetic.</p>
+    <h2>One answer, then the detail</h2>
+    <p class="lede">The main screen says how a model runs on a machine, and why. The arithmetic is one or two taps away.</p>
+    <p class="fine">Screens from version 1.2, coming to the App Store.</p>
     <div class="tabs">
       <figure class="tab">
         <picture>
-          <source srcset="/images/app/fit.webp" type="image/webp">
-          <img src="/images/app/fit.png" width="414" height="900" alt="Fit tab: memory required against the GPU budget, with the unified memory and context sliders." loading="lazy">
+          <source srcset="/images/app/choosing.webp" type="image/webp">
+          <img src="/images/app/choosing.png" width="414" height="900" alt="The picker: a wheel of models, quantizations and machines set to Qwen3 30B-A3B, Q4_K_M and M2 Max, with memory and context sliders under it. The verdict, Runs well, stays in view above." loading="lazy">
         </picture>
-        <figcaption><b>Does it fit?</b> Weights, KV cache and runtime against what the GPU may use.</figcaption>
+        <figcaption><b>Pick the pair.</b> Model, quantization and machine on one wheel. The verdict follows as you turn it: Runs well, Usable, Tight fit, Too slow or Too big.</figcaption>
       </figure>
       <figure class="tab">
         <picture>
-          <source srcset="/images/app/speed.webp" type="image/webp">
-          <img src="/images/app/speed.png" width="414" height="900" alt="Speed tab: Qwen3 32B on an M2 Max decodes at 12 tokens a second and prefills at 115, so a 2,000-token prompt answers in 17 s." loading="lazy">
+          <source srcset="/images/app/good-for.webp" type="image/webp">
+          <img src="/images/app/good-for.png" width="414" height="900" alt="Good for: Qwen3 30B-A3B on a 64 GB M2 Max suits 4 of 5 uses. Chat is comfortable; long-form, an agentic loop and reasoning are usable; coding assist is painful, with 4.7 s to the first token." loading="lazy">
         </picture>
-        <figcaption><b>How fast?</b> Tokens a second, and the wait for the first one.</figcaption>
+        <figcaption><b>Fast enough?</b> For chat, coding, long-form, agent loops and reasoning, from Comfortable to Not viable.</figcaption>
       </figure>
       <figure class="tab">
         <picture>
-          <source srcset="/images/app/usable.webp" type="image/webp">
-          <img src="/images/app/usable.png" width="414" height="900" alt="Usable tab: Llama 3.1 8B on an RTX 4090 is comfortable for chat and usable for coding, long-form, agent loops and reasoning." loading="lazy">
+          <source srcset="/images/app/machines.webp" type="image/webp">
+          <img src="/images/app/machines.png" width="414" height="900" alt="Machines ranked by speed for Llama 3.3 70B and rated for chat, one row each with a drawing, from an H100 at 58 tokens a second, with a price where one is known." loading="lazy">
         </picture>
-        <figcaption><b>Fast enough?</b> For chat, coding, long-form, agent loops and reasoning.</figcaption>
+        <figcaption><b>What runs it better?</b> Every machine ranked by speed and rated for chat, with a price where one is known.</figcaption>
       </figure>
       <figure class="tab">
         <picture>
-          <source srcset="/images/app/shop.webp" type="image/webp">
-          <img src="/images/app/shop.png" width="414" height="900" alt="Shop tab: machines ranked by decode speed for Llama 3.3 70B, from an H100 at 58 tokens a second, with prices and dollars per token a second." loading="lazy">
+          <source srcset="/images/app/machine.webp" type="image/webp">
+          <img src="/images/app/machine.png" width="414" height="900" alt="The M5 Ultra's page, with a drawing of it: runs Llama 3.3 70B at 18 tokens a second. 96 GB at $5,499 is chosen, beside 256 and 512 GB. Usable for chat, 45.3 of 72 GiB, 1,228 GB/s, $312 per token a second." loading="lazy">
         </picture>
-        <figcaption><b>What runs it better?</b> Every machine ranked, with a price where one is known.</figcaption>
+        <figcaption><b>Which size?</b> A page for each machine: its memory sizes, bandwidth, and prices where known.</figcaption>
       </figure>
     </div>
   </div>
@@ -213,7 +215,7 @@
 
 <section id="workloads">
   <div class="wrap">
-    <p class="label">Usable</p>
+    <p class="label">Good for</p>
     <h2>What "fast enough" means here</h2>
     <p class="lede">A judgement, not arithmetic, and kept in the catalogue so it can be argued with. Reading speed, about 5.5 tokens a second, floors anything you watch.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Workload thresholds">
